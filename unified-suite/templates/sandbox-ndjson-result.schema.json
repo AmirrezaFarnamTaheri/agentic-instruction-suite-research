@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sandbox NDJSON Result",
+  "type": "object",
+  "required": ["status", "exit_code", "payload", "error_trace"],
+  "properties": {
+    "status": { "enum": ["SUCCESS", "FAILURE"] },
+    "exit_code": { "type": "integer" },
+    "payload": { "type": "object" },
+    "error_trace": { "type": "string" }
+  },
+  "additionalProperties": false
+}

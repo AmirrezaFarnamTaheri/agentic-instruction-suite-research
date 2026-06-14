@@ -1,0 +1,18 @@
+{
+  "name": "portable-coding-agent-skill-suite",
+  "version": "1.2.0",
+  "description": "Cross-platform CLI for auditing, evaluating, and installing the Portable Coding-Agent Skill Suite.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "bin": {
+    "portable-suite": "tools/portable-suite.mjs"
+  },
+  "scripts": {
+    "audit": "node tools/portable-suite.mjs audit",
+    "eval": "node tools/portable-suite.mjs eval",
+    "install:dry-run": "node tools/portable-suite.mjs install"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

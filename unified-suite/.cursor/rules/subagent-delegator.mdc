@@ -1,0 +1,8 @@
+---
+description: Routes large, parallel, worker, delegated, or scoped sub-agent tasks to the canonical archive skill.
+globs: "SUBTASK_CONTEXT.md,TODO.md,**/*"
+alwaysApply: false
+---
+# Subagent Delegator
+
+For oversized or parallelizable work, route to `archives/subagent-delegator/SKILL.md`. Write `SUBTASK_CONTEXT.md` with minimal file scope, constraints, validation hook, and return contract. Do not recursively delegate or broaden scope silently.

@@ -1,0 +1,18 @@
+---
+description: Dynamic activation rule for the specific workflow.
+globs: "**/*"
+alwaysApply: false
+---
+
+# Token Budget Compressor
+
+Use progressive disclosure and compact maps instead of loading whole repositories.
+
+| Trigger | Action |
+|---|---|
+| Large repo | Build file map, then inspect only relevant files. |
+| Long files | Summarize sections before deep reading. |
+| Repeated context | Replace with one current-state summary. |
+| Skill routing | Mount one archived skill at a time unless dependency chain is explicit. |
+| Reporting | Prefer compact tables for routes, deltas, risks, validation. |
+| Stop condition | Stop reading when evidence is enough to act safely. |

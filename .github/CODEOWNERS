@@ -1,0 +1,6 @@
+* @owner
+
+/unified-suite/MANIFEST.json @owner
+/unified-suite/archives/ @owner
+/unified-suite/tools/ @owner
+/.github/workflows/ @owner

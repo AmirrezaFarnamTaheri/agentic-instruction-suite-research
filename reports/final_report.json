@@ -1,0 +1,42 @@
+{
+    "suite_name":  "portable-coding-agent-skill-suite",
+    "version":  "1.2.0",
+    "release_type":  "production_release",
+    "license":  "AGPL-3.0-only",
+    "public_redistribution":  "allowed_under_agpl_3_0",
+    "total_skills":  87,
+    "package":  "dist/portable-coding-agent-skill-suite-1.2.0",
+    "zip":  "dist/portable-coding-agent-skill-suite-1.2.0.zip",
+    "zip_sha256":  "15B8AACC2DCC8E0E046555AA40BF2B859085871A72ABDBE65B539F7D5925C408",
+    "validation":  {
+                       "status":  "PASS",
+                       "errors":  0,
+                       "warnings":  0,
+                       "full_gate":  [
+                                         "generate-platform-packages",
+                                         "suite-validator",
+                                         "synthetic-smoke",
+                                         "node-routing-eval",
+                                         "installer-apply-smoke",
+                                         "release-build",
+                                         "release-verify"
+                                     ]
+                   },
+    "cap_runtime":  {
+                        "status":  "AVAILABLE",
+                        "active_engine":  "Ubuntu WSL Podman",
+                        "windows_podman_cli":  "podman version 5.8.2",
+                        "wsl_podman":  "podman version 5.7.0",
+                        "smoke_tests":  [
+                                            "alpine CAP_OK",
+                                            "python:3.11-slim structured success",
+                                            "node:20-alpine v20.20.2"
+                                        ]
+                    },
+    "canonical_policy":  "unified-suite/WORKSPACE_POLICY.md",
+    "reports":  [
+                    "reports/final_report.md",
+                    "reports/validation_report.md",
+                    "reports/final_report.json"
+                ]
+}

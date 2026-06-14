@@ -1,0 +1,8 @@
+---
+description: Optional sandbox verification for complex regex, parsers, transformations, or stateful algorithms.
+globs: "src/**/*,lib/**/*,app/**/*,scripts/**/*"
+alwaysApply: false
+---
+# Sandbox Runtime Validator
+
+When the optional container profile is enabled, verify complex logic in `.tmp/sandbox_test.py` or `.tmp/sandbox_test.js` before applying source edits. Use `--network none`, resource caps, and NDJSON output. Do not touch source files until the sandbox assertion passes or the user accepts manual validation.

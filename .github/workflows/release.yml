@@ -1,0 +1,53 @@
+name: portable-suite-release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release-artifact:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run full suite gate
+        shell: pwsh
+        run: ./unified-suite/tools/run-all-checks.ps1 -SuiteRoot ./unified-suite
+
+      - name: Run whole-workspace audit
+        shell: pwsh
+        run: ./tools/workspace-audit.ps1
+
+      - name: Run Node audit
+        run: npm run audit
+
+      - name: Run routing eval
+        run: npm run eval
+
+      - name: Build CAP smoke container
+        run: docker build -f container/cap-smoke.Dockerfile .
+
+      - name: Upload release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: portable-suite-release
+          path: |
+            dist/
+            reports/
+
+      - name: Publish GitHub Release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ github.ref_name }}" --title "${{ github.ref_name }}" --notes "Portable Coding-Agent Skill Suite ${{ github.ref_name }}" --verify-tag
+          gh release upload "${{ github.ref_name }}" dist/*.zip dist/*.zip.sha256 reports/final_report.md reports/final_report.json reports/validation_report.md --clobber

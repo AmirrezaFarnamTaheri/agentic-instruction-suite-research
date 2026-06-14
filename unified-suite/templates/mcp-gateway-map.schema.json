@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MCP Gateway Capability Map",
+  "type": "object",
+  "required": ["status", "servers"],
+  "properties": {
+    "status": { "enum": ["SUCCESS", "FAILURE", "RESTRICTED_MANUAL_MODE"] },
+    "servers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "transport", "trust_boundary"],
+        "properties": {
+          "name": { "type": "string" },
+          "transport": { "type": "string" },
+          "resources": { "type": "array", "items": { "type": "string" } },
+          "tools": { "type": "array", "items": { "type": "string" } },
+          "credential_scope": { "type": "string" },
+          "trust_boundary": { "type": "string" },
+          "shutdown": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "error_trace": { "type": "string" }
+  },
+  "additionalProperties": false
+}

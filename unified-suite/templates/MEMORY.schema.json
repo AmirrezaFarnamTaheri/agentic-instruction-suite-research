@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Portable Agent Memory",
+  "type": "object",
+  "required": ["version", "entities", "relationships", "constraints", "preferences"],
+  "properties": {
+    "version": { "type": "string" },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "name", "fact", "evidence"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "type": "string" },
+          "name": { "type": "string" },
+          "fact": { "type": "string" },
+          "evidence": { "type": "string" },
+          "last_updated": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source", "relationship", "target", "evidence"],
+        "properties": {
+          "source": { "type": "string" },
+          "relationship": { "type": "string" },
+          "target": { "type": "string" },
+          "evidence": { "type": "string" },
+          "last_updated": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["constraint", "scope", "evidence"],
+        "properties": {
+          "constraint": { "type": "string" },
+          "scope": { "type": "string" },
+          "evidence": { "type": "string" },
+          "validation_method": { "type": "string" },
+          "last_updated": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "preferences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["preference", "scope", "evidence"],
+        "properties": {
+          "preference": { "type": "string" },
+          "scope": { "type": "string" },
+          "evidence": { "type": "string" },
+          "last_confirmed": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

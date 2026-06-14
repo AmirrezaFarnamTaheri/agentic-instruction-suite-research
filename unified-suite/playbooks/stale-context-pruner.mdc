@@ -1,0 +1,19 @@
+---
+description: Dynamic activation rule for the specific workflow.
+globs: "**/*"
+alwaysApply: false
+---
+
+# Stale Context Pruner
+
+Every 5 turns or when token pressure rises, run context garbage collection.
+
+| Step | Action |
+|---:|---|
+| 1 | Evaluate active conversational elements. |
+| 2 | Identify completed tasks, abandoned iterations, stale assumptions, superseded file maps, and fluff. |
+| 3 | Draft a one-sentence current codebase or task state summary. |
+| 4 | Preserve active task state, current file map, validation status, and unresolved risks. |
+| 5 | Drop deprecated files, obsolete plans, and historical thread iterations. |
+| 6 | Update `TODO.md` telemetry counters before continuing. |
+| 7 | Output one `State Synchronization` block with `Preserved Goal`, `Active Files`, and `Next Action`; tell the user prior conversational context is now stale and should be ignored. |

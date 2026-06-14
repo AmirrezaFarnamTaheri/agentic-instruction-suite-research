@@ -1,0 +1,8 @@
+---
+description: Route tasks to the portable archived skill suite using manifest trigger and typed dependency semantics.
+globs: "**/*"
+alwaysApply: true
+---
+# Suite Router
+
+Read `MANIFEST.json` and mount the narrowest matching `archives/<skill>/SKILL.md`. Print `[SYSTEM]: Mounting runtime playbook for <task-name>...` before reading the skill. Resolve only one-hop `prerequisite` edges; never recursively mount dependencies.

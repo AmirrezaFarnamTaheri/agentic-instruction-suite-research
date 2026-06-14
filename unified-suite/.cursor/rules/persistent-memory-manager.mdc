@@ -1,0 +1,8 @@
+---
+description: Routes durable fact, project memory, entity relationship, and preference persistence tasks to the canonical archive skill.
+globs: "TODO.md,KNOWLEDGE_GRAPH.md,MEMORY.json,**/*.md,**/*.json"
+alwaysApply: false
+---
+# Persistent Memory Manager
+
+For durable cross-session facts, route to `archives/persistent-memory-manager/SKILL.md`. Store verified facts in `KNOWLEDGE_GRAPH.md` or schema-compatible `MEMORY.json`. Do not store secrets, guesses, transient TODO items, or unredacted credentials.

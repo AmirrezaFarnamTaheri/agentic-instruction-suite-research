@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Browser Capture Result",
+  "type": "object",
+  "required": ["status", "url", "observations"],
+  "properties": {
+    "status": { "enum": ["SUCCESS", "FAILURE"] },
+    "url": { "type": "string" },
+    "screenshot": { "type": "string" },
+    "accessibility_tree": { "type": "string" },
+    "observations": { "type": "array", "items": { "type": "string" } },
+    "error_trace": { "type": "string" }
+  },
+  "additionalProperties": false
+}

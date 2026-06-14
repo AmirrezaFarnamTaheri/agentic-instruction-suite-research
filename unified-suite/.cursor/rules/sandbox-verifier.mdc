@@ -1,0 +1,8 @@
+---
+description: Routes optional container, sandbox, parser, regex, AST, or NDJSON verification tasks to the canonical archive skill.
+globs: ".tmp/**/*,src/**/*,lib/**/*,app/**/*,scripts/**/*"
+alwaysApply: false
+---
+# Sandbox Verifier
+
+For optional isolated verification, route to `archives/sandbox-verifier/SKILL.md`. Use containers only when available, apply `--rm`, `--network none` for logic sandboxes, resource caps, `.tmp/` bridge files, and NDJSON result output. Fallback is a hard halt.

@@ -1,0 +1,2834 @@
+{
+  "manifest_version": "1.0.0",
+  "suite_name": "portable-coding-agent-skill-suite",
+  "total_skills": 87,
+  "routing_model": "progressive_disclosure_index_and_archive",
+  "telemetry_model": "markdown_comment_runtime_counters",
+  "dependency_policy": {
+    "edge_types": {
+      "prerequisite": "A one-hop, acyclic pre-mount required before the primary skill can execute.",
+      "consult": "A non-recursive reference skill to inspect only when a concrete subquestion requires it.",
+      "safety_gate": "A non-recursive risk gate mounted when the task crosses the named safety boundary.",
+      "postcheck": "A non-recursive validation or documentation skill considered after the primary action."
+    },
+    "resolution_rules": [
+      "Only dependency_edges with type=prerequisite may be mounted automatically before execution.",
+      "Prerequisite edges are resolved one hop only and must not recursively mount their own dependencies during preflight.",
+      "consult, safety_gate, and postcheck edges are not prerequisites and must not be used to block routing unless their trigger or risk boundary is present.",
+      "If a dependency cycle is detected, stop recursive resolution, report the cycle, and continue with the narrowest primary skill plus explicit user-visible risk note."
+    ]
+  },
+  "registry": [
+    {
+      "id": "skill-author",
+      "path": "archives/skill-author/SKILL.md",
+      "description": "Creates or updates portable SKILL.md playbooks, references, templates, and adapter-ready skill packages.",
+      "trigger_keywords": [
+        "create",
+        "author",
+        "update",
+        "skill",
+        "SKILL.md",
+        "workflow",
+        "template",
+        "instructions",
+        "skill-author"
+      ],
+      "always_apply": false,
+      "risk_level": "low",
+      "dependencies": [],
+      "read_before_execution": true,
+      "telemetry_id": "skill-author",
+      "dependency_edges": [],
+      "routing_anchor": "skill-author"
+    },
+    {
+      "id": "skill-validator",
+      "path": "archives/skill-validator/SKILL.md",
+      "description": "Validates skill frontmatter, trigger determinism, safety rules, line limits, telemetry, and archive packaging readiness.",
+      "trigger_keywords": [
+        "validate",
+        "lint",
+        "audit",
+        "skill",
+        "frontmatter",
+        "telemetry",
+        "line",
+        "limit",
+        "skill-validator"
+      ],
+      "always_apply": false,
+      "risk_level": "medium",
+      "dependencies": [
+        "skill-author"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "skill-validator",
+      "dependency_edges": [
+        {
+          "id": "skill-author",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "skill-validator"
+    },
+    {
+      "id": "skill-installer",
+      "path": "archives/skill-installer/SKILL.md",
+      "description": "Installs or maps skills into Claude, Codex, Gemini, Cursor, Aider, Cline, OpenCode, Windsurf, OpenHands, or generic CLI agents.",
+      "trigger_keywords": [
+        "install",
+        "copy",
+        "deploy",
+        "adapter",
+        "skill",
+        "archive",
+        "agent",
+        "skill-installer"
+      ],
+      "always_apply": false,
+      "risk_level": "medium",
+      "dependencies": [
+        "skill-validator"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "skill-installer",
+      "dependency_edges": [
+        {
+          "id": "skill-validator",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "skill-installer"
+    },
+    {
+      "id": "skill-router",
+      "path": "archives/skill-router/SKILL.md",
+      "description": "Routes user tasks to exactly one best archived skill unless a bounded multi-skill chain is required.",
+      "trigger_keywords": [
+        "route",
+        "choose",
+        "skill",
+        "trigger",
+        "manifest",
+        "progressive",
+        "disclosure",
+        "skill-router"
+      ],
+      "always_apply": false,
+      "risk_level": "low",
+      "dependencies": [
+        "progressive-disclosure-router"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "skill-router",
+      "dependency_edges": [
+        {
+          "id": "progressive-disclosure-router",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "skill-router"
+    },
+    {
+      "id": "skill-indexer",
+      "path": "archives/skill-indexer/SKILL.md",
+      "description": "Builds and refreshes MANIFEST.json, INDEX.md, category maps, source evidence maps, and skill registries.",
+      "trigger_keywords": [
+        "index",
+        "manifest",
+        "registry",
+        "catalog",
+        "skill",
+        "map",
+        "skill-indexer"
+      ],
+      "always_apply": false,
+      "risk_level": "low",
+      "dependencies": [
+        "repo-cartographer"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "skill-indexer",
+      "dependency_edges": [
+        {
+          "id": "repo-cartographer",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "skill-indexer"
+    },
+    {
+      "id": "skill-packager",
+      "path": "archives/skill-packager/SKILL.md",
+      "description": "Packages skills into deterministic archive layouts with references, templates, scripts, docs, and validation metadata.",
+      "trigger_keywords": [
+        "package",
+        "bundle",
+        "release",
+        "skill",
+        "zip",
+        "archive",
+        "manifest",
+        "skill-packager"
+      ],
+      "always_apply": false,
+      "risk_level": "medium",
+      "dependencies": [
+        "skill-validator"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "skill-packager",
+      "dependency_edges": [
+        {
+          "id": "skill-validator",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "skill-packager"
+    },
+    {
+      "id": "skill-migrator",
+      "path": "archives/skill-migrator/SKILL.md",
+      "description": "Migrates agent instructions among SKILL.md, AGENTS.md, CLAUDE.md, GEMINI.md, CODEX.md, Cursor MDC, and generic Markdown formats.",
+      "trigger_keywords": [
+        "migrate",
+        "convert",
+        "port",
+        "adapter",
+        "AGENTS",
+        "CLAUDE",
+        "Cursor",
+        "mdc",
+        "skill-migrator"
+      ],
+      "always_apply": false,
+      "risk_level": "medium",
+      "dependencies": [
+        "skill-router",
+        "skill-validator"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "skill-migrator",
+      "dependency_edges": [
+        {
+          "id": "skill-router",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        },
+        {
+          "id": "skill-validator",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "skill-migrator"
+    },
+    {
+      "id": "skill-security-auditor",
+      "path": "archives/skill-security-auditor/SKILL.md",
+      "description": "Audits skills for unsafe commands, prompt injection exposure, secret leakage, destructive behavior, and dependency risk.",
+      "trigger_keywords": [
+        "audit",
+        "skill",
+        "security",
+        "unsafe",
+        "prompt",
+        "injection",
+        "secrets",
+        "destructive",
+        "skill-security-auditor"
+      ],
+      "always_apply": false,
+      "risk_level": "high",
+      "dependencies": [
+        "shell-command-safety-checker"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "skill-security-auditor",
+      "dependency_edges": [
+        {
+          "id": "shell-command-safety-checker",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        },
+        {
+          "id": "security-reviewer",
+          "type": "safety_gate",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "skill-security-auditor"
+    },
+    {
+      "id": "repo-cartographer",
+      "path": "archives/repo-cartographer/SKILL.md",
+      "description": "Maps repository structure, important files, instruction surfaces, generated assets, and high-value entry points without reading irrelevant code.",
+      "trigger_keywords": [
+        "map",
+        "repo",
+        "file",
+        "tree",
+        "inventory",
+        "orient",
+        "discover",
+        "repo-cartographer"
+      ],
+      "always_apply": false,
+      "risk_level": "low",
+      "dependencies": [
+        "progressive-disclosure-router"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "repo-cartographer",
+      "dependency_edges": [
+        {
+          "id": "progressive-disclosure-router",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "repo-cartographer"
+    },
+    {
+      "id": "architecture-mapper",
+      "path": "archives/architecture-mapper/SKILL.md",
+      "description": "Extracts component boundaries, data flow, module ownership, and architectural constraints from targeted repository evidence.",
+      "trigger_keywords": [
+        "architecture",
+        "module",
+        "component",
+        "boundary",
+        "data",
+        "flow",
+        "architecture-mapper"
+      ],
+      "always_apply": false,
+      "risk_level": "low",
+      "dependencies": [
+        "repo-cartographer"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "architecture-mapper",
+      "dependency_edges": [
+        {
+          "id": "repo-cartographer",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "architecture-mapper"
+    },
+    {
+      "id": "dependency-mapper",
+      "path": "archives/dependency-mapper/SKILL.md",
+      "description": "Identifies dependency manifests, lockfiles, package managers, runtime versions, and dependency-risk review paths.",
+      "trigger_keywords": [
+        "dependencies",
+        "package",
+        "manager",
+        "lockfile",
+        "runtime",
+        "version",
+        "dependency-mapper"
+      ],
+      "always_apply": false,
+      "risk_level": "medium",
+      "dependencies": [
+        "repo-cartographer"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "dependency-mapper",
+      "dependency_edges": [
+        {
+          "id": "repo-cartographer",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        },
+        {
+          "id": "dependency-risk-auditor",
+          "type": "safety_gate",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "dependency-mapper"
+    },
+    {
+      "id": "entrypoint-finder",
+      "path": "archives/entrypoint-finder/SKILL.md",
+      "description": "Finds executable, API, CLI, test, build, routing, and configuration entry points for a requested task.",
+      "trigger_keywords": [
+        "entrypoint",
+        "main",
+        "cli",
+        "route",
+        "handler",
+        "command",
+        "entrypoint-finder"
+      ],
+      "always_apply": false,
+      "risk_level": "low",
+      "dependencies": [
+        "repo-cartographer"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "entrypoint-finder",
+      "dependency_edges": [
+        {
+          "id": "repo-cartographer",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "entrypoint-finder"
+    },
+    {
+      "id": "change-impact-analyzer",
+      "path": "archives/change-impact-analyzer/SKILL.md",
+      "description": "Predicts files, tests, interfaces, and downstream risks affected by a proposed change.",
+      "trigger_keywords": [
+        "impact",
+        "analysis",
+        "affected",
+        "files",
+        "tests",
+        "callers",
+        "risk",
+        "change-impact-analyzer"
+      ],
+      "always_apply": false,
+      "risk_level": "medium",
+      "dependencies": [
+        "repo-cartographer"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "change-impact-analyzer",
+      "dependency_edges": [
+        {
+          "id": "repo-cartographer",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        },
+        {
+          "id": "diff-auditor",
+          "type": "consult",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "change-impact-analyzer"
+    },
+    {
+      "id": "feature-implementer",
+      "path": "archives/feature-implementer/SKILL.md",
+      "description": "Implements scoped features through smallest reversible Atomic Logical Deltas and evidence-backed validation.",
+      "trigger_keywords": [
+        "implement",
+        "feature",
+        "add",
+        "capability",
+        "change",
+        "code",
+        "feature-implementer"
+      ],
+      "always_apply": false,
+      "risk_level": "medium",
+      "dependencies": [
+        "implementation-planner"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "feature-implementer",
+      "dependency_edges": [
+        {
+          "id": "implementation-planner",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        },
+        {
+          "id": "test-writer",
+          "type": "postcheck",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        },
+        {
+          "id": "verify-after-change",
+          "type": "postcheck",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "feature-implementer"
+    },
+    {
+      "id": "bug-fixer",
+      "path": "archives/bug-fixer/SKILL.md",
+      "description": "Fixes broken behavior, crashes, regressions, and failing tests only after reproduction or a stated impossibility boundary.",
+      "trigger_keywords": [
+        "fix",
+        "bug",
+        "crash",
+        "regression",
+        "failing",
+        "error",
+        "patch",
+        "bug-fixer"
+      ],
+      "always_apply": false,
+      "risk_level": "medium",
+      "dependencies": [
+        "bug-reproducer"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "bug-fixer",
+      "dependency_edges": [
+        {
+          "id": "bug-reproducer",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        },
+        {
+          "id": "test-writer",
+          "type": "postcheck",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        },
+        {
+          "id": "verify-after-change",
+          "type": "postcheck",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "bug-fixer"
+    },
+    {
+      "id": "refactor-planner",
+      "path": "archives/refactor-planner/SKILL.md",
+      "description": "Plans behavior-preserving refactors with caller impact maps, staged deltas, and regression checks.",
+      "trigger_keywords": [
+        "refactor",
+        "restructure",
+        "cleanup",
+        "simplify",
+        "behavior",
+        "preserving",
+        "refactor-planner"
+      ],
+      "always_apply": false,
+      "risk_level": "medium",
+      "dependencies": [
+        "change-impact-analyzer"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "refactor-planner",
+      "dependency_edges": [
+        {
+          "id": "change-impact-analyzer",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        },
+        {
+          "id": "regression-tester",
+          "type": "postcheck",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "refactor-planner"
+    },
+    {
+      "id": "migration-planner",
+      "path": "archives/migration-planner/SKILL.md",
+      "description": "Plans framework, API, schema, language, or dependency migrations with compatibility gates and rollback paths.",
+      "trigger_keywords": [
+        "migration",
+        "upgrade",
+        "port",
+        "deprecate",
+        "compatibility",
+        "rollout",
+        "migration-planner"
+      ],
+      "always_apply": false,
+      "risk_level": "medium",
+      "dependencies": [
+        "dependency-mapper"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "migration-planner",
+      "dependency_edges": [
+        {
+          "id": "dependency-mapper",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        },
+        {
+          "id": "regression-tester",
+          "type": "postcheck",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "migration-planner"
+    },
+    {
+      "id": "api-designer",
+      "path": "archives/api-designer/SKILL.md",
+      "description": "Designs APIs, contracts, schemas, errors, versioning, and compatibility policies before implementation.",
+      "trigger_keywords": [
+        "api",
+        "design",
+        "endpoint",
+        "schema",
+        "contract",
+        "interface",
+        "api-designer"
+      ],
+      "always_apply": false,
+      "risk_level": "medium",
+      "dependencies": [
+        "architecture-mapper"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "api-designer",
+      "dependency_edges": [
+        {
+          "id": "architecture-mapper",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        },
+        {
+          "id": "api-doc-writer",
+          "type": "postcheck",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "api-designer"
+    },
+    {
+      "id": "dependency-upgrader",
+      "path": "archives/dependency-upgrader/SKILL.md",
+      "description": "Upgrades dependencies with risk review, changelog inspection, compatibility checks, and rollback strategy.",
+      "trigger_keywords": [
+        "upgrade",
+        "dependency",
+        "package",
+        "version",
+        "changelog",
+        "vulnerability",
+        "dependency-upgrader"
+      ],
+      "always_apply": false,
+      "risk_level": "high",
+      "dependencies": [
+        "dependency-risk-auditor"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "dependency-upgrader",
+      "dependency_edges": [
+        {
+          "id": "dependency-risk-auditor",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        },
+        {
+          "id": "regression-tester",
+          "type": "postcheck",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "dependency-upgrader"
+    },
+    {
+      "id": "test-writer",
+      "path": "archives/test-writer/SKILL.md",
+      "description": "Creates targeted unit, integration, contract, or regression tests tied to observed behavior and validation hooks.",
+      "trigger_keywords": [
+        "test",
+        "write",
+        "unit",
+        "integration",
+        "coverage",
+        "assertion",
+        "test-writer"
+      ],
+      "always_apply": false,
+      "risk_level": "low",
+      "dependencies": [
+        "entrypoint-finder"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "test-writer",
+      "dependency_edges": [
+        {
+          "id": "entrypoint-finder",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "test-writer"
+    },
+    {
+      "id": "bug-reproducer",
+      "path": "archives/bug-reproducer/SKILL.md",
+      "description": "Builds minimal failing tests, scripts, fixtures, or manual reproduction steps before modifying application code.",
+      "trigger_keywords": [
+        "reproduce",
+        "bug",
+        "failing",
+        "test",
+        "minimal",
+        "case",
+        "fixture",
+        "bug-reproducer"
+      ],
+      "always_apply": false,
+      "risk_level": "low",
+      "dependencies": [
+        "entrypoint-finder"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "bug-reproducer",
+      "dependency_edges": [
+        {
+          "id": "entrypoint-finder",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "bug-reproducer"
+    },
+    {
+      "id": "regression-tester",
+      "path": "archives/regression-tester/SKILL.md",
+      "description": "Selects and runs minimal relevant regression checks after code changes or refactors.",
+      "trigger_keywords": [
+        "regression",
+        "test",
+        "verify",
+        "suite",
+        "changed",
+        "behavior",
+        "regression-tester"
+      ],
+      "always_apply": false,
+      "risk_level": "medium",
+      "dependencies": [
+        "change-impact-analyzer"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "regression-tester",
+      "dependency_edges": [
+        {
+          "id": "change-impact-analyzer",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "regression-tester"
+    },
+    {
+      "id": "ci-fixer",
+      "path": "archives/ci-fixer/SKILL.md",
+      "description": "Diagnoses CI failures by separating environment, dependency, test, lint, and configuration causes before patching.",
+      "trigger_keywords": [
+        "ci",
+        "failing",
+        "pipeline",
+        "workflow",
+        "lint",
+        "build",
+        "ci-fixer"
+      ],
+      "always_apply": false,
+      "risk_level": "medium",
+      "dependencies": [
+        "failure-analyzer",
+        "shell-command-safety-checker"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "ci-fixer",
+      "dependency_edges": [
+        {
+          "id": "failure-analyzer",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        },
+        {
+          "id": "shell-command-safety-checker",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "ci-fixer"
+    },
+    {
+      "id": "coverage-improver",
+      "path": "archives/coverage-improver/SKILL.md",
+      "description": "Improves meaningful test coverage for risky or under-tested behavior without optimizing vanity percentages.",
+      "trigger_keywords": [
+        "coverage",
+        "improve",
+        "missing",
+        "tests",
+        "edge",
+        "cases",
+        "coverage-improver"
+      ],
+      "always_apply": false,
+      "risk_level": "medium",
+      "dependencies": [
+        "test-writer"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "coverage-improver",
+      "dependency_edges": [
+        {
+          "id": "test-writer",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        },
+        {
+          "id": "change-impact-analyzer",
+          "type": "postcheck",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "coverage-improver"
+    },
+    {
+      "id": "code-reviewer",
+      "path": "archives/code-reviewer/SKILL.md",
+      "description": "Reviews code changes for correctness, maintainability, safety, hidden side effects, and validation sufficiency.",
+      "trigger_keywords": [
+        "review",
+        "code",
+        "pull",
+        "request",
+        "change",
+        "quality",
+        "code-reviewer"
+      ],
+      "always_apply": false,
+      "risk_level": "medium",
+      "dependencies": [
+        "diff-auditor"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "code-reviewer",
+      "dependency_edges": [
+        {
+          "id": "diff-auditor",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        },
+        {
+          "id": "security-reviewer",
+          "type": "postcheck",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "code-reviewer"
+    },
+    {
+      "id": "diff-auditor",
+      "path": "archives/diff-auditor/SKILL.md",
+      "description": "Audits a change set using Atomic Logical Deltas, affected files, invariants, and validation evidence.",
+      "trigger_keywords": [
+        "diff",
+        "audit",
+        "patch",
+        "changed",
+        "files",
+        "review",
+        "diff-auditor"
+      ],
+      "always_apply": false,
+      "risk_level": "medium",
+      "dependencies": [
+        "repo-cartographer"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "diff-auditor",
+      "dependency_edges": [
+        {
+          "id": "repo-cartographer",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        },
+        {
+          "id": "change-impact-analyzer",
+          "type": "consult",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "diff-auditor"
+    },
+    {
+      "id": "maintainability-reviewer",
+      "path": "archives/maintainability-reviewer/SKILL.md",
+      "description": "Evaluates complexity, naming, cohesion, duplication, readability, and future maintenance costs.",
+      "trigger_keywords": [
+        "maintainability",
+        "complexity",
+        "duplication",
+        "readability",
+        "maintainability-reviewer"
+      ],
+      "always_apply": false,
+      "risk_level": "low",
+      "dependencies": [
+        "architecture-mapper"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "maintainability-reviewer",
+      "dependency_edges": [
+        {
+          "id": "architecture-mapper",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "maintainability-reviewer"
+    },
+    {
+      "id": "performance-reviewer",
+      "path": "archives/performance-reviewer/SKILL.md",
+      "description": "Reviews performance-sensitive paths for algorithmic cost, allocation, IO, caching, concurrency, and measurement quality.",
+      "trigger_keywords": [
+        "performance",
+        "latency",
+        "memory",
+        "cpu",
+        "allocation",
+        "cache",
+        "performance-reviewer"
+      ],
+      "always_apply": false,
+      "risk_level": "medium",
+      "dependencies": [
+        "benchmark-analyzer"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "performance-reviewer",
+      "dependency_edges": [
+        {
+          "id": "benchmark-analyzer",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "performance-reviewer"
+    },
+    {
+      "id": "security-reviewer",
+      "path": "archives/security-reviewer/SKILL.md",
+      "description": "Reviews code, workflows, prompts, and operational changes for security flaws and unsafe trust boundaries.",
+      "trigger_keywords": [
+        "security",
+        "review",
+        "threat",
+        "model",
+        "risk",
+        "exploit",
+        "security-reviewer"
+      ],
+      "always_apply": false,
+      "risk_level": "high",
+      "dependencies": [
+        "secret-leak-checker"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "security-reviewer",
+      "dependency_edges": [
+        {
+          "id": "secret-leak-checker",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        },
+        {
+          "id": "prompt-injection-auditor",
+          "type": "safety_gate",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "security-reviewer"
+    },
+    {
+      "id": "secret-leak-checker",
+      "path": "archives/secret-leak-checker/SKILL.md",
+      "description": "Detects and redacts secrets, credentials, tokens, private keys, environment dumps, and sensitive logs.",
+      "trigger_keywords": [
+        "secret",
+        "token",
+        "credential",
+        "private",
+        "key",
+        "env",
+        "leak",
+        "secret-leak-checker"
+      ],
+      "always_apply": false,
+      "risk_level": "high",
+      "dependencies": [
+        "shell-command-safety-checker"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "secret-leak-checker",
+      "dependency_edges": [
+        {
+          "id": "shell-command-safety-checker",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "secret-leak-checker"
+    },
+    {
+      "id": "dependency-risk-auditor",
+      "path": "archives/dependency-risk-auditor/SKILL.md",
+      "description": "Audits dependency changes for vulnerabilities, unpinned packages, lifecycle scripts, typosquatting, and supply-chain risk.",
+      "trigger_keywords": [
+        "dependency",
+        "risk",
+        "vulnerability",
+        "supply",
+        "chain",
+        "package",
+        "dependency-risk-auditor"
+      ],
+      "always_apply": false,
+      "risk_level": "high",
+      "dependencies": [
+        "shell-command-safety-checker"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "dependency-risk-auditor",
+      "dependency_edges": [
+        {
+          "id": "shell-command-safety-checker",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        },
+        {
+          "id": "security-reviewer",
+          "type": "safety_gate",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "dependency-risk-auditor"
+    },
+    {
+      "id": "prompt-injection-auditor",
+      "path": "archives/prompt-injection-auditor/SKILL.md",
+      "description": "Detects untrusted instructions in repo text, issues, logs, docs, model outputs, MCP resources, and web content.",
+      "trigger_keywords": [
+        "prompt",
+        "injection",
+        "untrusted",
+        "instruction",
+        "override",
+        "prompt-injection-auditor"
+      ],
+      "always_apply": false,
+      "risk_level": "high",
+      "dependencies": [
+        "shell-command-safety-checker"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "prompt-injection-auditor",
+      "dependency_edges": [
+        {
+          "id": "shell-command-safety-checker",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        },
+        {
+          "id": "security-reviewer",
+          "type": "safety_gate",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "prompt-injection-auditor"
+    },
+    {
+      "id": "shell-command-safety-checker",
+      "path": "archives/shell-command-safety-checker/SKILL.md",
+      "description": "Screens shell commands for destructive actions, credential leaks, unsafe network execution, and OS-specific alias traps.",
+      "trigger_keywords": [
+        "shell",
+        "command",
+        "safety",
+        "rm",
+        "curl",
+        "pipe",
+        "powershell",
+        "shell-command-safety-checker"
+      ],
+      "always_apply": false,
+      "risk_level": "high",
+      "dependencies": [],
+      "read_before_execution": true,
+      "telemetry_id": "shell-command-safety-checker",
+      "dependency_edges": [],
+      "routing_anchor": "shell-command-safety-checker"
+    },
+    {
+      "id": "frontend-polisher",
+      "path": "archives/frontend-polisher/SKILL.md",
+      "description": "Improves frontend fit, finish, interaction states, accessibility, responsiveness, and visual consistency within existing design systems.",
+      "trigger_keywords": [
+        "frontend",
+        "polish",
+        "ui",
+        "interaction",
+        "visual",
+        "state",
+        "frontend-polisher"
+      ],
+      "always_apply": false,
+      "risk_level": "medium",
+      "dependencies": [],
+      "read_before_execution": true,
+      "telemetry_id": "frontend-polisher",
+      "dependency_edges": [
+        {
+          "id": "accessibility-auditor",
+          "type": "consult",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        },
+        {
+          "id": "design-system-enforcer",
+          "type": "consult",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "frontend-polisher"
+    },
+    {
+      "id": "accessibility-auditor",
+      "path": "archives/accessibility-auditor/SKILL.md",
+      "description": "Audits UI for keyboard, focus, semantics, labels, color contrast, motion, and assistive technology risks.",
+      "trigger_keywords": [
+        "accessibility",
+        "a11y",
+        "aria",
+        "keyboard",
+        "focus",
+        "contrast",
+        "accessibility-auditor"
+      ],
+      "always_apply": false,
+      "risk_level": "medium",
+      "dependencies": [
+        "frontend-polisher"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "accessibility-auditor",
+      "dependency_edges": [
+        {
+          "id": "frontend-polisher",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "accessibility-auditor"
+    },
+    {
+      "id": "responsive-layout-reviewer",
+      "path": "archives/responsive-layout-reviewer/SKILL.md",
+      "description": "Reviews responsive behavior, breakpoints, overflow, density, and layout resilience across viewport sizes.",
+      "trigger_keywords": [
+        "responsive",
+        "layout",
+        "breakpoint",
+        "mobile",
+        "overflow",
+        "responsive-layout-reviewer"
+      ],
+      "always_apply": false,
+      "risk_level": "low",
+      "dependencies": [
+        "frontend-polisher"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "responsive-layout-reviewer",
+      "dependency_edges": [
+        {
+          "id": "frontend-polisher",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "responsive-layout-reviewer"
+    },
+    {
+      "id": "design-system-enforcer",
+      "path": "archives/design-system-enforcer/SKILL.md",
+      "description": "Aligns UI changes with existing design tokens, components, spacing, typography, and interaction conventions.",
+      "trigger_keywords": [
+        "design",
+        "system",
+        "token",
+        "component",
+        "style",
+        "consistency",
+        "design-system-enforcer"
+      ],
+      "always_apply": false,
+      "risk_level": "low",
+      "dependencies": [
+        "frontend-polisher"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "design-system-enforcer",
+      "dependency_edges": [
+        {
+          "id": "frontend-polisher",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "design-system-enforcer"
+    },
+    {
+      "id": "ux-copy-reviewer",
+      "path": "archives/ux-copy-reviewer/SKILL.md",
+      "description": "Improves product copy, labels, empty states, errors, and microcopy for clarity and user intent.",
+      "trigger_keywords": [
+        "ux",
+        "copy",
+        "label",
+        "error",
+        "empty",
+        "state",
+        "microcopy",
+        "ux-copy-reviewer"
+      ],
+      "always_apply": false,
+      "risk_level": "low",
+      "dependencies": [
+        "frontend-polisher"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "ux-copy-reviewer",
+      "dependency_edges": [
+        {
+          "id": "frontend-polisher",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "ux-copy-reviewer"
+    },
+    {
+      "id": "literature-reviewer",
+      "path": "archives/literature-reviewer/SKILL.md",
+      "description": "Plans and summarizes focused literature reviews with source triage, claim extraction, and uncertainty boundaries.",
+      "trigger_keywords": [
+        "literature",
+        "review",
+        "papers",
+        "related",
+        "work",
+        "sources",
+        "literature-reviewer"
+      ],
+      "always_apply": false,
+      "risk_level": "low",
+      "dependencies": [],
+      "read_before_execution": true,
+      "telemetry_id": "literature-reviewer",
+      "dependency_edges": [],
+      "routing_anchor": "literature-reviewer"
+    },
+    {
+      "id": "paper-summarizer",
+      "path": "archives/paper-summarizer/SKILL.md",
+      "description": "Summarizes academic papers into claims, methods, evidence, limitations, and implementation relevance.",
+      "trigger_keywords": [
+        "paper",
+        "summarize",
+        "abstract",
+        "method",
+        "result",
+        "limitation",
+        "paper-summarizer"
+      ],
+      "always_apply": false,
+      "risk_level": "low",
+      "dependencies": [
+        "literature-reviewer"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "paper-summarizer",
+      "dependency_edges": [
+        {
+          "id": "literature-reviewer",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "paper-summarizer"
+    },
+    {
+      "id": "research-to-implementation-planner",
+      "path": "archives/research-to-implementation-planner/SKILL.md",
+      "description": "Converts research findings into implementable technical plans, experiments, benchmarks, and validation criteria.",
+      "trigger_keywords": [
+        "research",
+        "implementation",
+        "plan",
+        "prototype",
+        "experiment",
+        "research-to-implementation-planner"
+      ],
+      "always_apply": false,
+      "risk_level": "medium",
+      "dependencies": [
+        "literature-reviewer"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "research-to-implementation-planner",
+      "dependency_edges": [
+        {
+          "id": "literature-reviewer",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        },
+        {
+          "id": "benchmark-analyzer",
+          "type": "consult",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "research-to-implementation-planner"
+    },
+    {
+      "id": "benchmark-analyzer",
+      "path": "archives/benchmark-analyzer/SKILL.md",
+      "description": "Analyzes benchmarks, metrics, baselines, experiment design, and validity threats before drawing conclusions.",
+      "trigger_keywords": [
+        "benchmark",
+        "metric",
+        "baseline",
+        "evaluation",
+        "result",
+        "benchmark-analyzer"
+      ],
+      "always_apply": false,
+      "risk_level": "medium",
+      "dependencies": [
+        "assumption-checker"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "benchmark-analyzer",
+      "dependency_edges": [
+        {
+          "id": "assumption-checker",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "benchmark-analyzer"
+    },
+    {
+      "id": "task-decomposer",
+      "path": "archives/task-decomposer/SKILL.md",
+      "description": "Breaks ambiguous requests into bounded tasks, dependencies, acceptance criteria, risks, and validation gates.",
+      "trigger_keywords": [
+        "decompose",
+        "task",
+        "plan",
+        "subtasks",
+        "acceptance",
+        "criteria",
+        "task-decomposer"
+      ],
+      "always_apply": false,
+      "risk_level": "low",
+      "dependencies": [
+        "assumption-checker"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "task-decomposer",
+      "dependency_edges": [
+        {
+          "id": "assumption-checker",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "task-decomposer"
+    },
+    {
+      "id": "implementation-planner",
+      "path": "archives/implementation-planner/SKILL.md",
+      "description": "Builds a staged implementation plan with files, deltas, tests, rollback, and reporting boundaries.",
+      "trigger_keywords": [
+        "implementation",
+        "plan",
+        "staged",
+        "deltas",
+        "tests",
+        "rollback",
+        "implementation-planner"
+      ],
+      "always_apply": false,
+      "risk_level": "low",
+      "dependencies": [
+        "task-decomposer"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "implementation-planner",
+      "dependency_edges": [
+        {
+          "id": "task-decomposer",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "implementation-planner"
+    },
+    {
+      "id": "issue-triager",
+      "path": "archives/issue-triager/SKILL.md",
+      "description": "Classifies issues by reproducibility, severity, owner area, missing evidence, and next diagnostic action.",
+      "trigger_keywords": [
+        "issue",
+        "triage",
+        "bug",
+        "report",
+        "severity",
+        "reproduce",
+        "issue-triager"
+      ],
+      "always_apply": false,
+      "risk_level": "low",
+      "dependencies": [
+        "bug-reproducer"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "issue-triager",
+      "dependency_edges": [
+        {
+          "id": "bug-reproducer",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "issue-triager"
+    },
+    {
+      "id": "release-preparer",
+      "path": "archives/release-preparer/SKILL.md",
+      "description": "Prepares releases with changelog, versioning, tests, migration notes, rollback, and approval gates.",
+      "trigger_keywords": [
+        "release",
+        "version",
+        "changelog",
+        "publish",
+        "rollout",
+        "release-preparer"
+      ],
+      "always_apply": false,
+      "risk_level": "medium",
+      "dependencies": [
+        "migration-guide-writer"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "release-preparer",
+      "dependency_edges": [
+        {
+          "id": "migration-guide-writer",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "release-preparer"
+    },
+    {
+      "id": "handoff-writer",
+      "path": "archives/handoff-writer/SKILL.md",
+      "description": "Writes compact handoffs preserving current state, decisions, validation, risks, and next actions.",
+      "trigger_keywords": [
+        "handoff",
+        "summary",
+        "checkpoint",
+        "transfer",
+        "context",
+        "handoff-writer"
+      ],
+      "always_apply": false,
+      "risk_level": "low",
+      "dependencies": [
+        "long-task-checkpointer"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "handoff-writer",
+      "dependency_edges": [
+        {
+          "id": "long-task-checkpointer",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "handoff-writer"
+    },
+    {
+      "id": "self-reviewer",
+      "path": "archives/self-reviewer/SKILL.md",
+      "description": "Runs a compact self-review before final output or after edits to catch contradictions, missing validation, and risk gaps.",
+      "trigger_keywords": [
+        "self",
+        "review",
+        "final",
+        "check",
+        "critique",
+        "self-reviewer"
+      ],
+      "always_apply": false,
+      "risk_level": "low",
+      "dependencies": [
+        "verify-after-change"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "self-reviewer",
+      "dependency_edges": [
+        {
+          "id": "verify-after-change",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "self-reviewer"
+    },
+    {
+      "id": "plan-critic",
+      "path": "archives/plan-critic/SKILL.md",
+      "description": "Critiques draft plans for unsafe assumptions, excessive scope, missing tests, and non-reversible actions.",
+      "trigger_keywords": [
+        "critic",
+        "plan",
+        "risks",
+        "assumptions",
+        "scope",
+        "plan-critic"
+      ],
+      "always_apply": false,
+      "risk_level": "low",
+      "dependencies": [
+        "assumption-checker"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "plan-critic",
+      "dependency_edges": [
+        {
+          "id": "assumption-checker",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "plan-critic"
+    },
+    {
+      "id": "assumption-checker",
+      "path": "archives/assumption-checker/SKILL.md",
+      "description": "Identifies uncertain facts, stale context, missing evidence, and claims that require validation or citation.",
+      "trigger_keywords": [
+        "assumption",
+        "uncertainty",
+        "evidence",
+        "verify",
+        "guess",
+        "assumption-checker"
+      ],
+      "always_apply": false,
+      "risk_level": "low",
+      "dependencies": [],
+      "read_before_execution": true,
+      "telemetry_id": "assumption-checker",
+      "dependency_edges": [],
+      "routing_anchor": "assumption-checker"
+    },
+    {
+      "id": "failure-analyzer",
+      "path": "archives/failure-analyzer/SKILL.md",
+      "description": "Analyzes failed commands, tests, builds, or plans into root cause hypotheses and safe recovery actions.",
+      "trigger_keywords": [
+        "failure",
+        "analyze",
+        "error",
+        "logs",
+        "root",
+        "cause",
+        "failure-analyzer"
+      ],
+      "always_apply": false,
+      "risk_level": "medium",
+      "dependencies": [
+        "assumption-checker"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "failure-analyzer",
+      "dependency_edges": [
+        {
+          "id": "assumption-checker",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "failure-analyzer"
+    },
+    {
+      "id": "verify-after-change",
+      "path": "archives/verify-after-change/SKILL.md",
+      "description": "Forces post-change validation, evidence capture, and no-success-claim behavior after any modification.",
+      "trigger_keywords": [
+        "verify",
+        "after",
+        "change",
+        "validate",
+        "test",
+        "success",
+        "verify-after-change"
+      ],
+      "always_apply": false,
+      "risk_level": "medium",
+      "dependencies": [
+        "regression-tester"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "verify-after-change",
+      "dependency_edges": [
+        {
+          "id": "regression-tester",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "verify-after-change"
+    },
+    {
+      "id": "context-compressor",
+      "path": "archives/context-compressor/SKILL.md",
+      "description": "Compresses large context into compact maps, decisions, active files, validation state, and unresolved risks.",
+      "trigger_keywords": [
+        "compress",
+        "context",
+        "summarize",
+        "token",
+        "large",
+        "context-compressor"
+      ],
+      "always_apply": false,
+      "risk_level": "low",
+      "dependencies": [],
+      "read_before_execution": true,
+      "telemetry_id": "context-compressor",
+      "dependency_edges": [
+        {
+          "id": "stale-context-pruner",
+          "type": "consult",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "context-compressor"
+    },
+    {
+      "id": "token-budgeter",
+      "path": "archives/token-budgeter/SKILL.md",
+      "description": "Plans token usage with progressive disclosure, stop conditions, summary caching, and narrow file reads.",
+      "trigger_keywords": [
+        "token",
+        "budget",
+        "context",
+        "limit",
+        "optimize",
+        "token-budgeter"
+      ],
+      "always_apply": false,
+      "risk_level": "low",
+      "dependencies": [
+        "progressive-disclosure-router"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "token-budgeter",
+      "dependency_edges": [
+        {
+          "id": "progressive-disclosure-router",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "token-budgeter"
+    },
+    {
+      "id": "progressive-disclosure-router",
+      "path": "archives/progressive-disclosure-router/SKILL.md",
+      "description": "Loads only the narrowest required files or skills first, expanding context only when evidence demands it.",
+      "trigger_keywords": [
+        "progressive",
+        "disclosure",
+        "route",
+        "load",
+        "narrow",
+        "context",
+        "progressive-disclosure-router"
+      ],
+      "always_apply": false,
+      "risk_level": "low",
+      "dependencies": [],
+      "read_before_execution": true,
+      "telemetry_id": "progressive-disclosure-router",
+      "dependency_edges": [],
+      "routing_anchor": "progressive-disclosure-router"
+    },
+    {
+      "id": "repo-summary-cache",
+      "path": "archives/repo-summary-cache/SKILL.md",
+      "description": "Maintains reusable repository maps and summaries that can be refreshed without rereading the full codebase.",
+      "trigger_keywords": [
+        "repo",
+        "summary",
+        "cache",
+        "map",
+        "refresh",
+        "repo-summary-cache"
+      ],
+      "always_apply": false,
+      "risk_level": "low",
+      "dependencies": [
+        "repo-cartographer"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "repo-summary-cache",
+      "dependency_edges": [
+        {
+          "id": "repo-cartographer",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "repo-summary-cache"
+    },
+    {
+      "id": "long-task-checkpointer",
+      "path": "archives/long-task-checkpointer/SKILL.md",
+      "description": "Creates resumable checkpoints, state manifests, TODO.md updates, and compact handoff summaries during long tasks.",
+      "trigger_keywords": [
+        "checkpoint",
+        "long",
+        "task",
+        "state",
+        "manifest",
+        "resume",
+        "long-task-checkpointer"
+      ],
+      "always_apply": false,
+      "risk_level": "low",
+      "dependencies": [],
+      "read_before_execution": true,
+      "telemetry_id": "long-task-checkpointer",
+      "dependency_edges": [
+        {
+          "id": "handoff-writer",
+          "type": "consult",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "long-task-checkpointer"
+    },
+    {
+      "id": "stale-context-pruner",
+      "path": "archives/stale-context-pruner/SKILL.md",
+      "description": "Prunes obsolete plans, completed tasks, stale assumptions, deprecated file maps, and chat-history noise.",
+      "trigger_keywords": [
+        "stale",
+        "context",
+        "prune",
+        "obsolete",
+        "garbage",
+        "collect",
+        "stale-context-pruner"
+      ],
+      "always_apply": false,
+      "risk_level": "low",
+      "dependencies": [
+        "context-compressor"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "stale-context-pruner",
+      "dependency_edges": [
+        {
+          "id": "context-compressor",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "stale-context-pruner"
+    },
+    {
+      "id": "context-garbage-collector",
+      "path": "archives/context-garbage-collector/SKILL.md",
+      "description": "Runs the mandatory 5-turn context cleanup loop and preserves only active task state, file maps, validation, and risks.",
+      "trigger_keywords": [
+        "garbage",
+        "collect",
+        "context",
+        "cleanup",
+        "five",
+        "turns",
+        "context-garbage-collector"
+      ],
+      "always_apply": false,
+      "risk_level": "low",
+      "dependencies": [
+        "stale-context-pruner"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "context-garbage-collector",
+      "dependency_edges": [
+        {
+          "id": "stale-context-pruner",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "context-garbage-collector"
+    },
+    {
+      "id": "readme-writer",
+      "path": "archives/readme-writer/SKILL.md",
+      "description": "Writes or improves README content with installation, usage, architecture, commands, and contribution guidance.",
+      "trigger_keywords": [
+        "readme",
+        "documentation",
+        "install",
+        "usage",
+        "readme-writer"
+      ],
+      "always_apply": false,
+      "risk_level": "low",
+      "dependencies": [
+        "repo-cartographer"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "readme-writer",
+      "dependency_edges": [
+        {
+          "id": "repo-cartographer",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "readme-writer"
+    },
+    {
+      "id": "api-doc-writer",
+      "path": "archives/api-doc-writer/SKILL.md",
+      "description": "Documents APIs, schemas, parameters, errors, examples, compatibility, and migration notes.",
+      "trigger_keywords": [
+        "api",
+        "docs",
+        "schema",
+        "endpoint",
+        "reference",
+        "api-doc-writer"
+      ],
+      "always_apply": false,
+      "risk_level": "low",
+      "dependencies": [
+        "architecture-mapper"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "api-doc-writer",
+      "dependency_edges": [
+        {
+          "id": "architecture-mapper",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        },
+        {
+          "id": "api-designer",
+          "type": "consult",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "api-doc-writer"
+    },
+    {
+      "id": "adr-writer",
+      "path": "archives/adr-writer/SKILL.md",
+      "description": "Writes Architecture Decision Records with context, decision, alternatives, consequences, and validation.",
+      "trigger_keywords": [
+        "adr",
+        "architecture",
+        "decision",
+        "record",
+        "adr-writer"
+      ],
+      "always_apply": false,
+      "risk_level": "low",
+      "dependencies": [
+        "architecture-mapper"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "adr-writer",
+      "dependency_edges": [
+        {
+          "id": "architecture-mapper",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "adr-writer"
+    },
+    {
+      "id": "design-doc-writer",
+      "path": "archives/design-doc-writer/SKILL.md",
+      "description": "Writes design documents covering goals, non-goals, architecture, risks, rollout, and test strategy.",
+      "trigger_keywords": [
+        "design",
+        "doc",
+        "proposal",
+        "technical",
+        "spec",
+        "design-doc-writer"
+      ],
+      "always_apply": false,
+      "risk_level": "low",
+      "dependencies": [
+        "implementation-planner"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "design-doc-writer",
+      "dependency_edges": [
+        {
+          "id": "implementation-planner",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "design-doc-writer"
+    },
+    {
+      "id": "pr-summarizer",
+      "path": "archives/pr-summarizer/SKILL.md",
+      "description": "Summarizes pull requests or change sets into intent, files changed, validation, risks, and reviewer focus.",
+      "trigger_keywords": [
+        "pr",
+        "summary",
+        "pull",
+        "request",
+        "changes",
+        "pr-summarizer"
+      ],
+      "always_apply": false,
+      "risk_level": "low",
+      "dependencies": [
+        "diff-auditor"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "pr-summarizer",
+      "dependency_edges": [
+        {
+          "id": "diff-auditor",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "pr-summarizer"
+    },
+    {
+      "id": "migration-guide-writer",
+      "path": "archives/migration-guide-writer/SKILL.md",
+      "description": "Writes migration guides with compatibility notes, step plans, examples, rollback, and validation checks.",
+      "trigger_keywords": [
+        "migration",
+        "guide",
+        "upgrade",
+        "compatibility",
+        "migration-guide-writer"
+      ],
+      "always_apply": false,
+      "risk_level": "low",
+      "dependencies": [
+        "migration-planner"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "migration-guide-writer",
+      "dependency_edges": [
+        {
+          "id": "migration-planner",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "migration-guide-writer"
+    },
+    {
+      "id": "script-writer",
+      "path": "archives/script-writer/SKILL.md",
+      "description": "Writes small local scripts with safe inputs, dry-run behavior, validation, and cross-platform notes.",
+      "trigger_keywords": [
+        "script",
+        "write",
+        "automation",
+        "python",
+        "bash",
+        "powershell",
+        "script-writer"
+      ],
+      "always_apply": false,
+      "risk_level": "medium",
+      "dependencies": [
+        "shell-command-safety-checker"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "script-writer",
+      "dependency_edges": [
+        {
+          "id": "shell-command-safety-checker",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "script-writer"
+    },
+    {
+      "id": "cli-automation-builder",
+      "path": "archives/cli-automation-builder/SKILL.md",
+      "description": "Designs local CLI automations with idempotent execution, logging, retries, safe defaults, and zero hidden network behavior.",
+      "trigger_keywords": [
+        "cli",
+        "automation",
+        "command",
+        "tool",
+        "local",
+        "cli-automation-builder"
+      ],
+      "always_apply": false,
+      "risk_level": "medium",
+      "dependencies": [
+        "script-writer"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "cli-automation-builder",
+      "dependency_edges": [
+        {
+          "id": "script-writer",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "cli-automation-builder"
+    },
+    {
+      "id": "json-yaml-editor",
+      "path": "archives/json-yaml-editor/SKILL.md",
+      "description": "Edits JSON, YAML, TOML, and structured configs while preserving schema validity and semantic intent.",
+      "trigger_keywords": [
+        "json",
+        "yaml",
+        "toml",
+        "config",
+        "edit",
+        "json-yaml-editor"
+      ],
+      "always_apply": false,
+      "risk_level": "medium",
+      "dependencies": [
+        "verify-after-change"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "json-yaml-editor",
+      "dependency_edges": [
+        {
+          "id": "verify-after-change",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "json-yaml-editor"
+    },
+    {
+      "id": "repo-maintenance-automator",
+      "path": "archives/repo-maintenance-automator/SKILL.md",
+      "description": "Automates repository maintenance with dry runs, reversible deltas, no surprise commits, and explicit approval gates.",
+      "trigger_keywords": [
+        "repo",
+        "maintenance",
+        "automate",
+        "cleanup",
+        "format",
+        "repo-maintenance-automator"
+      ],
+      "always_apply": false,
+      "risk_level": "high",
+      "dependencies": [
+        "shell-command-safety-checker",
+        "verify-after-change"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "repo-maintenance-automator",
+      "dependency_edges": [
+        {
+          "id": "shell-command-safety-checker",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        },
+        {
+          "id": "verify-after-change",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "repo-maintenance-automator"
+    },
+    {
+      "id": "mcp-resource-navigator",
+      "path": "archives/mcp-resource-navigator/SKILL.md",
+      "description": "Discovers and safely inspects local MCP resources, tool surfaces, transports, scopes, and trust boundaries.",
+      "trigger_keywords": [
+        "mcp",
+        "resource",
+        "tool",
+        "discovery",
+        "server",
+        "transport",
+        "mcp-resource-navigator"
+      ],
+      "always_apply": false,
+      "risk_level": "high",
+      "dependencies": [
+        "prompt-injection-auditor",
+        "environment-capability-mapper"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "mcp-resource-navigator",
+      "dependency_edges": [
+        {
+          "id": "prompt-injection-auditor",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        },
+        {
+          "id": "environment-capability-mapper",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "mcp-resource-navigator"
+    },
+    {
+      "id": "shell-utility-translator",
+      "path": "archives/shell-utility-translator/SKILL.md",
+      "description": "Translates POSIX Bash operations into native PowerShell and fallback agent-tool equivalents without alias traps.",
+      "trigger_keywords": [
+        "shell",
+        "translate",
+        "bash",
+        "powershell",
+        "command",
+        "matrix",
+        "shell-utility-translator"
+      ],
+      "always_apply": false,
+      "risk_level": "low",
+      "dependencies": [
+        "shell-command-safety-checker"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "shell-utility-translator",
+      "dependency_edges": [
+        {
+          "id": "shell-command-safety-checker",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "shell-utility-translator"
+    },
+    {
+      "id": "local-tool-capability-detector",
+      "path": "archives/local-tool-capability-detector/SKILL.md",
+      "description": "Detects installed CLIs, language runtimes, package managers, editor tools, and available validation commands.",
+      "trigger_keywords": [
+        "local",
+        "tool",
+        "capability",
+        "detect",
+        "cli",
+        "runtime",
+        "local-tool-capability-detector"
+      ],
+      "always_apply": false,
+      "risk_level": "low",
+      "dependencies": [],
+      "read_before_execution": true,
+      "telemetry_id": "local-tool-capability-detector",
+      "dependency_edges": [
+        {
+          "id": "environment-capability-mapper",
+          "type": "consult",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "local-tool-capability-detector"
+    },
+    {
+      "id": "environment-capability-mapper",
+      "path": "archives/environment-capability-mapper/SKILL.md",
+      "description": "Maps OS, shell, repository root, permissions, network posture, runtimes, and execution constraints before operations.",
+      "trigger_keywords": [
+        "environment",
+        "capability",
+        "os",
+        "shell",
+        "permissions",
+        "environment-capability-mapper"
+      ],
+      "always_apply": false,
+      "risk_level": "low",
+      "dependencies": [
+        "local-tool-capability-detector"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "environment-capability-mapper",
+      "dependency_edges": [
+        {
+          "id": "local-tool-capability-detector",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "environment-capability-mapper"
+    },
+    {
+      "id": "network-environment-diagnoser",
+      "path": "archives/network-environment-diagnoser/SKILL.md",
+      "description": "Diagnoses connectivity, DNS, TLS, proxy, VPN, timeout, registry, and API reachability problems safely.",
+      "trigger_keywords": [
+        "network",
+        "diagnose",
+        "proxy",
+        "dns",
+        "tls",
+        "timeout",
+        "network-environment-diagnoser"
+      ],
+      "always_apply": false,
+      "risk_level": "medium",
+      "dependencies": [
+        "proxy-variable-inspector"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "network-environment-diagnoser",
+      "dependency_edges": [
+        {
+          "id": "proxy-variable-inspector",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "network-environment-diagnoser"
+    },
+    {
+      "id": "tunnel-status-verifier",
+      "path": "archives/tunnel-status-verifier/SKILL.md",
+      "description": "Verifies tunnels, local forwards, dev servers, ports, and callback reachability without exposing secrets.",
+      "trigger_keywords": [
+        "tunnel",
+        "port",
+        "forward",
+        "local",
+        "server",
+        "callback",
+        "tunnel-status-verifier"
+      ],
+      "always_apply": false,
+      "risk_level": "medium",
+      "dependencies": [
+        "network-environment-diagnoser"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "tunnel-status-verifier",
+      "dependency_edges": [
+        {
+          "id": "network-environment-diagnoser",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "tunnel-status-verifier"
+    },
+    {
+      "id": "proxy-variable-inspector",
+      "path": "archives/proxy-variable-inspector/SKILL.md",
+      "description": "Inspects proxy-related environment variables and configuration while redacting credentials and avoiding secret leaks.",
+      "trigger_keywords": [
+        "proxy",
+        "env",
+        "http_proxy",
+        "https_proxy",
+        "no_proxy",
+        "proxy-variable-inspector"
+      ],
+      "always_apply": false,
+      "risk_level": "high",
+      "dependencies": [
+        "secret-leak-checker"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "proxy-variable-inspector",
+      "dependency_edges": [
+        {
+          "id": "secret-leak-checker",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "proxy-variable-inspector"
+    },
+    {
+      "id": "download-failure-triager",
+      "path": "archives/download-failure-triager/SKILL.md",
+      "description": "Triages failed downloads, package registry access, checksum mismatch, mirrors, timeout, and transport fallback.",
+      "trigger_keywords": [
+        "download",
+        "failure",
+        "registry",
+        "package",
+        "timeout",
+        "checksum",
+        "download-failure-triager"
+      ],
+      "always_apply": false,
+      "risk_level": "medium",
+      "dependencies": [
+        "network-environment-diagnoser"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "download-failure-triager",
+      "dependency_edges": [
+        {
+          "id": "network-environment-diagnoser",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "download-failure-triager"
+    },
+    {
+      "id": "git-stream-architect",
+      "path": "archives/git-stream-architect/SKILL.md",
+      "description": "Designs maintainer-friendly branch, PR, and review streams for complex changes with dependency ordering.",
+      "trigger_keywords": [
+        "git",
+        "branch",
+        "pr",
+        "stream",
+        "architecture",
+        "review",
+        "sequencing",
+        "git-stream-architect"
+      ],
+      "always_apply": false,
+      "risk_level": "medium",
+      "dependencies": [
+        "change-impact-analyzer"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "git-stream-architect",
+      "dependency_edges": [
+        {
+          "id": "change-impact-analyzer",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "git-stream-architect"
+    },
+    {
+      "id": "atomic-commit-splitter",
+      "path": "archives/atomic-commit-splitter/SKILL.md",
+      "description": "Splits changes into atomic commits or PR slices with explicit approval before history rewriting.",
+      "trigger_keywords": [
+        "atomic",
+        "commit",
+        "split",
+        "history",
+        "rebase",
+        "atomic-commit-splitter"
+      ],
+      "always_apply": false,
+      "risk_level": "high",
+      "dependencies": [
+        "git-stream-architect",
+        "diff-auditor"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "atomic-commit-splitter",
+      "dependency_edges": [
+        {
+          "id": "git-stream-architect",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        },
+        {
+          "id": "diff-auditor",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "atomic-commit-splitter"
+    },
+    {
+      "id": "upstream-integration-planner",
+      "path": "archives/upstream-integration-planner/SKILL.md",
+      "description": "Plans upstream sync, rebases, merges, conflict prevention, compatibility checks, and rollback strategy.",
+      "trigger_keywords": [
+        "upstream",
+        "integrate",
+        "rebase",
+        "merge",
+        "conflict",
+        "upstream-integration-planner"
+      ],
+      "always_apply": false,
+      "risk_level": "medium",
+      "dependencies": [
+        "branch-conflict-minimizer"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "upstream-integration-planner",
+      "dependency_edges": [
+        {
+          "id": "branch-conflict-minimizer",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "upstream-integration-planner"
+    },
+    {
+      "id": "branch-conflict-minimizer",
+      "path": "archives/branch-conflict-minimizer/SKILL.md",
+      "description": "Reduces merge conflicts by mapping file ownership, branch dependencies, change order, and isolation strategies.",
+      "trigger_keywords": [
+        "branch",
+        "conflict",
+        "minimize",
+        "merge",
+        "dependencies",
+        "branch-conflict-minimizer"
+      ],
+      "always_apply": false,
+      "risk_level": "medium",
+      "dependencies": [
+        "git-stream-architect"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "branch-conflict-minimizer",
+      "dependency_edges": [
+        {
+          "id": "git-stream-architect",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "branch-conflict-minimizer"
+    },
+    {
+      "id": "persistent-memory-manager",
+      "path": "archives/persistent-memory-manager/SKILL.md",
+      "description": "Extracts and maintains long-term repository facts, entity relationships, environment constraints, and durable user preferences without bloating active context.",
+      "trigger_keywords": [
+        "persistent",
+        "memory",
+        "knowledge",
+        "graph",
+        "entity",
+        "relationship",
+        "preference",
+        "long-term",
+        "MEMORY.json",
+        "KNOWLEDGE_GRAPH.md",
+        "persistent-memory-manager"
+      ],
+      "always_apply": false,
+      "risk_level": "medium",
+      "dependencies": [
+        "assumption-checker"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "persistent-memory-manager",
+      "routing_anchor": "persistent-memory-manager",
+      "dependency_edges": [
+        {
+          "id": "assumption-checker",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        },
+        {
+          "id": "context-compressor",
+          "type": "consult",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        },
+        {
+          "id": "secret-leak-checker",
+          "type": "safety_gate",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        }
+      ]
+    },
+    {
+      "id": "subagent-delegator",
+      "path": "archives/subagent-delegator/SKILL.md",
+      "description": "Writes isolated context boundaries and delegation prompts so large tasks can be executed by scoped sub-agents without polluting the main thread.",
+      "trigger_keywords": [
+        "subagent",
+        "delegate",
+        "delegation",
+        "parallel",
+        "worker",
+        "handoff",
+        "SUBTASK_CONTEXT.md",
+        "large refactor",
+        "split task",
+        "isolated runner",
+        "subagent-delegator"
+      ],
+      "always_apply": false,
+      "risk_level": "medium",
+      "dependencies": [
+        "task-decomposer"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "subagent-delegator",
+      "routing_anchor": "subagent-delegator",
+      "dependency_edges": [
+        {
+          "id": "task-decomposer",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        },
+        {
+          "id": "handoff-writer",
+          "type": "postcheck",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        },
+        {
+          "id": "context-compressor",
+          "type": "consult",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        }
+      ]
+    },
+    {
+      "id": "sandbox-verifier",
+      "path": "archives/sandbox-verifier/SKILL.md",
+      "description": "Uses an optional isolated container profile to verify complex logic, parsers, regexes, transformations, or AST queries before source edits are applied.",
+      "trigger_keywords": [
+        "sandbox",
+        "container",
+        "docker",
+        "podman",
+        "isolated",
+        "regex",
+        "parser",
+        "transformation",
+        "NDJSON",
+        "AST verifier",
+        "sandbox-verifier"
+      ],
+      "always_apply": false,
+      "risk_level": "medium",
+      "dependencies": [
+        "shell-command-safety-checker"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "sandbox-verifier",
+      "routing_anchor": "sandbox-verifier",
+      "dependency_edges": [
+        {
+          "id": "shell-command-safety-checker",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        },
+        {
+          "id": "environment-capability-mapper",
+          "type": "consult",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        },
+        {
+          "id": "bug-reproducer",
+          "type": "postcheck",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        }
+      ]
+    },
+    {
+      "id": "memory-file-compressor",
+      "path": "archives/memory-file-compressor/SKILL.md",
+      "description": "Safely compresses natural-language memory, instruction, TODO, handoff, and project-note files while preserving protected technical content and verified backups.",
+      "trigger_keywords": [
+        "memory",
+        "file",
+        "compress",
+        "instructions",
+        "markdown",
+        "token",
+        "context",
+        "TODO",
+        "handoff",
+        "memory-file-compressor"
+      ],
+      "always_apply": false,
+      "risk_level": "high",
+      "dependencies": [
+        "secret-leak-checker"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "memory-file-compressor",
+      "dependency_edges": [
+        {
+          "id": "secret-leak-checker",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        },
+        {
+          "id": "context-compressor",
+          "type": "consult",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        },
+        {
+          "id": "verify-after-change",
+          "type": "postcheck",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "memory-file-compressor"
+    },
+    {
+      "id": "mcp-description-compressor",
+      "path": "archives/mcp-description-compressor/SKILL.md",
+      "description": "Compresses MCP tool, prompt, and resource descriptions locally while preserving JSON structure, protected code, identifiers, URLs, paths, and behavior boundaries.",
+      "trigger_keywords": [
+        "mcp",
+        "description",
+        "compress",
+        "tool",
+        "schema",
+        "metadata",
+        "context",
+        "shrink",
+        "mcp-description-compressor"
+      ],
+      "always_apply": false,
+      "risk_level": "medium",
+      "dependencies": [
+        "mcp-resource-navigator"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "mcp-description-compressor",
+      "dependency_edges": [
+        {
+          "id": "mcp-resource-navigator",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        },
+        {
+          "id": "token-budgeter",
+          "type": "consult",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        },
+        {
+          "id": "prompt-injection-auditor",
+          "type": "safety_gate",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        },
+        {
+          "id": "verify-after-change",
+          "type": "postcheck",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "mcp-description-compressor"
+    },
+    {
+      "id": "agent-state-hardener",
+      "path": "archives/agent-state-hardener/SKILL.md",
+      "description": "Hardens local agent state files, hook settings, statusline files, JSONC configuration merges, mode flags, and installer-managed plugin state.",
+      "trigger_keywords": [
+        "agent",
+        "state",
+        "hardener",
+        "hooks",
+        "settings.json",
+        "JSONC",
+        "statusline",
+        "flag",
+        "symlink",
+        "agent-state-hardener"
+      ],
+      "always_apply": false,
+      "risk_level": "high",
+      "dependencies": [
+        "shell-command-safety-checker",
+        "secret-leak-checker"
+      ],
+      "read_before_execution": true,
+      "telemetry_id": "agent-state-hardener",
+      "dependency_edges": [
+        {
+          "id": "shell-command-safety-checker",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        },
+        {
+          "id": "secret-leak-checker",
+          "type": "prerequisite",
+          "mount": "one_hop",
+          "recursive": false
+        },
+        {
+          "id": "json-yaml-editor",
+          "type": "consult",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        },
+        {
+          "id": "security-reviewer",
+          "type": "safety_gate",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        },
+        {
+          "id": "verify-after-change",
+          "type": "postcheck",
+          "mount": "on_trigger_or_explicit_need",
+          "recursive": false
+        }
+      ],
+      "routing_anchor": "agent-state-hardener"
+    }
+  ]
+}

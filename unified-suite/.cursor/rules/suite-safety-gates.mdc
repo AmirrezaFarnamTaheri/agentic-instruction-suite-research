@@ -1,0 +1,8 @@
+---
+description: Enforce irreversible-action, shell, secret, network, and validation safety gates.
+globs: "**/*"
+alwaysApply: true
+---
+# Suite Safety Gates
+
+Never delete, reset, push, commit, rewrite history, globally install packages, run unknown network scripts, expose secrets, or disable checks without explicit approval. Fallback validation is a hard halt.

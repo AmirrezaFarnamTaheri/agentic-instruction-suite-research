@@ -1,0 +1,29 @@
+---
+description: Optional container compute profile bootstrap; activates only when Docker/Podman sandbox verification is requested or configured.
+globs: "TODO.md,WORKSPACE_POLICY.md"
+alwaysApply: false
+---
+# Optional Container Bootstrap
+
+## 1. Pre-Execution Health Gates
+
+Before downstream container logic, verify local container status once. Do not retry in a loop.
+
+| Environment | Primary Probe Command | Critical Failure Signal |
+|---|---|---|
+| POSIX Bash | `docker info > /dev/null 2>&1` or `podman info > /dev/null 2>&1` | Command returns non-zero status. |
+| Windows PowerShell | `docker info 2>$null` or `podman info 2>$null` | Command unavailable, daemon unavailable, or non-zero exit code. |
+
+## 2. Self-Healing Architecture Loop
+
+If the container engine fails to respond:
+
+1. Do not loop blindly or retry shell executions aggressively.
+2. Update `TODO.md` or the active scratchpad: set `Validation State` to `RESTRICTED_MANUAL_MODE`.
+3. Execute Conditional Warning Phase: inform the user that automated sandbox, AST, browser, or MCP container verification is offline.
+4. Fall back to declarative text-parsing or manual verification protocols.
+5. Do not claim automated sandbox proof.
+
+## 3. Container Execution Contract
+
+Logic sandboxes must use `--rm`, `--network none`, explicit memory/CPU caps, `.tmp/` bridge files, and single-line NDJSON output.

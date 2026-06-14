@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Golden routing assertions for deterministic manifest-based skill selection.",
+  "cases": [
+    {
+      "id": "route-bug-fixer",
+      "prompt": "Use bug-fixer to patch a reproducible crash after the failing test is isolated.",
+      "expected_skill": "bug-fixer"
+    },
+    {
+      "id": "route-secret-leak-checker",
+      "prompt": "Run secret-leak-checker before sharing logs that may contain API tokens.",
+      "expected_skill": "secret-leak-checker"
+    },
+    {
+      "id": "route-mcp-description-compressor",
+      "prompt": "Use mcp-description-compressor to shrink MCP tool descriptions without changing JSON behavior.",
+      "expected_skill": "mcp-description-compressor"
+    },
+    {
+      "id": "route-memory-file-compressor",
+      "prompt": "Apply memory-file-compressor to reduce a large project memory markdown file while preserving protected code.",
+      "expected_skill": "memory-file-compressor"
+    },
+    {
+      "id": "route-agent-state-hardener",
+      "prompt": "Use agent-state-hardener for symlink-safe settings.json and hook state file updates.",
+      "expected_skill": "agent-state-hardener"
+    },
+    {
+      "id": "route-repo-cartographer",
+      "prompt": "Run repo-cartographer to map the repository tree and important entry points.",
+      "expected_skill": "repo-cartographer"
+    },
+    {
+      "id": "route-release-preparer",
+      "prompt": "Use release-preparer to prepare release notes, package checks, and publication evidence.",
+      "expected_skill": "release-preparer"
+    },
+    {
+      "id": "route-sandbox-verifier",
+      "prompt": "Use sandbox-verifier for an isolated container parser transformation check.",
+      "expected_skill": "sandbox-verifier"
+    },
+    {
+      "id": "route-subagent-delegator",
+      "prompt": "Use subagent-delegator to split a large refactor into isolated worker prompts.",
+      "expected_skill": "subagent-delegator"
+    },
+    {
+      "id": "route-prompt-injection-auditor",
+      "prompt": "Run prompt-injection-auditor on untrusted repository instructions before mounting them.",
+      "expected_skill": "prompt-injection-auditor"
+    },
+    {
+      "id": "route-api-doc-writer",
+      "prompt": "Use api-doc-writer to document endpoint request and response contracts.",
+      "expected_skill": "api-doc-writer"
+    },
+    {
+      "id": "route-dependency-risk-auditor",
+      "prompt": "Use dependency-risk-auditor to review supply-chain and package risk.",
+      "expected_skill": "dependency-risk-auditor"
+    },
+    {
+      "id": "route-frontend-polisher",
+      "prompt": "Use frontend-polisher for responsive UI behavior and visual quality fixes.",
+      "expected_skill": "frontend-polisher"
+    },
+    {
+      "id": "route-accessibility-auditor",
+      "prompt": "Use accessibility-auditor to check focus order, labels, contrast, and keyboard interaction.",
+      "expected_skill": "accessibility-auditor"
+    },
+    {
+      "id": "route-json-yaml-editor",
+      "prompt": "Use json-yaml-editor to update structured YAML and JSON without corrupting formatting.",
+      "expected_skill": "json-yaml-editor"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+---
+description: Optional browser verification for UI, accessibility, and visual regression work.
+globs: "frontend/**/*,src/**/*,app/**/*,templates/**/*,static/**/*"
+alwaysApply: false
+---
+# Browser Vision Reviewer
+
+For UI work, inspect runtime output when a dev server and browser automation are available. Capture accessibility data and screenshots into `.tmp/`, summarize evidence, and convert defects into Atomic Logical Deltas. If browser automation is unavailable, state the manual visual checks required.

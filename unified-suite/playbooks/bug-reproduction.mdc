@@ -1,0 +1,17 @@
+---
+description: Dynamic activation rule for the specific workflow.
+globs: "**/*"
+alwaysApply: false
+---
+
+# Bug Reproduction Gate
+
+Force a minimal regression script, failing test, fixture, or manual reproduction before application file changes are permitted for bug tasks. Exceptions: documentation-only tasks or cases where reproduction is impossible and the limitation is stated.
+
+| Gate | Enforcement |
+|---|---|
+| Reproduction first | Create or identify failing behavior before modifying app code. |
+| Minimality | Isolate the defect with the smallest command, input, fixture, or assertion. |
+| Application edits | Block edits until reproduction exists or impossibility is documented. |
+| Validation | After fix, run the repro and the smallest relevant regression check. |
+| Reporting | State original failure, change, validation, and residual risk. |

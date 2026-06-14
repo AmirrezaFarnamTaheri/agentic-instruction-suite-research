@@ -1,0 +1,12 @@
+dist/
+*.zip
+*.sha256
+node_modules/
+vendor/**/.git/
+**/__pycache__/
+*.pyc
+*.pyo
+*.tmp
+*.log
+.DS_Store
+Thumbs.db

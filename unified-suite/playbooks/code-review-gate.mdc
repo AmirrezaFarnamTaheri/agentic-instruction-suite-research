@@ -1,0 +1,18 @@
+---
+description: Dynamic activation rule for the specific workflow.
+globs: "**/*"
+alwaysApply: false
+---
+
+# Code Review Gate
+
+Review structural changes for hidden side effects before final response.
+
+| Check | Required Question |
+|---|---|
+| Correctness | Does the delta satisfy the exact requested behavior? |
+| Structural risk | Did the change add coupling, global state, hidden side effects, or broad scope? |
+| Safety | Did it introduce secret, shell, network, auth, prompt, or data-loss risk? |
+| API compatibility | Did public API, schema, config, behavior, or migration surface change? |
+| Tests | Is validation sufficient and honestly reported? |
+| Rollback | Can this delta be reversed locally without history mutation? |

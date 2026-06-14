@@ -1,0 +1,8 @@
+---
+description: Optional AST-based navigation for large codebases or call graph questions.
+globs: "**/*"
+alwaysApply: false
+---
+# AST Topology Mapper
+
+Prefer structured AST queries when available for broad symbol/callgraph mapping. Use text search only for targeted fallback. Keep output as file paths, symbols, and line numbers; then read only the identified files.
