@@ -22,6 +22,7 @@ The release includes:
 - Synthetic smoke-test harness with script-backed skill checks.
 - Installer smoke test.
 - Release builder and verifier.
+- SPDX-style SBOM generation.
 - Optional CAP runtime support through Ubuntu WSL Podman.
 
 ## Final Validation Status
@@ -69,7 +70,7 @@ Current release:
 
 - Package: dist/portable-coding-agent-skill-suite-1.2.0
 - Zip: dist/portable-coding-agent-skill-suite-1.2.0.zip
-- Zip SHA256: 15B8AACC2DCC8E0E046555AA40BF2B859085871A72ABDBE65B539F7D5925C408
+- Zip SHA256: 157E19CA7D7DD5FA01090436D4CC8FA32318868D57864A9953F23A950482D09A
 
 ## Production Status
 

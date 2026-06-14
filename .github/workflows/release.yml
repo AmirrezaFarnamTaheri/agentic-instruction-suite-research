@@ -34,6 +34,9 @@ jobs:
       - name: Run routing eval
         run: npm run eval
 
+      - name: Generate SBOM
+        run: npm run sbom
+
       - name: Build CAP smoke container
         run: docker build -f container/cap-smoke.Dockerfile .
 
@@ -50,4 +53,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "${{ github.ref_name }}" --title "${{ github.ref_name }}" --notes "Portable Coding-Agent Skill Suite ${{ github.ref_name }}" --verify-tag
-          gh release upload "${{ github.ref_name }}" dist/*.zip dist/*.zip.sha256 reports/final_report.md reports/final_report.json reports/validation_report.md --clobber
+          gh release upload "${{ github.ref_name }}" dist/*.zip dist/*.zip.sha256 reports/final_report.md reports/final_report.json reports/validation_report.md reports/sbom.spdx.json --clobber

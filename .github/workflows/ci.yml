@@ -41,6 +41,9 @@ jobs:
       - name: Run routing eval
         run: npm run eval
 
+      - name: Generate SBOM
+        run: npm run sbom
+
       - name: Build CAP smoke container
         if: matrix.os == 'ubuntu-latest'
         run: docker build -f container/cap-smoke.Dockerfile .
@@ -51,5 +54,6 @@ jobs:
           name: reports-${{ matrix.os }}
           path: |
             reports/
+            reports/sbom.spdx.json
             dist/**/*.zip.sha256
             dist/**/RELEASE_EVIDENCE.json

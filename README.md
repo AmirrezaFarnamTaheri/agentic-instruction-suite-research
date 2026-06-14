@@ -20,6 +20,8 @@ Third-party provenance notices are recorded in `unified-suite/THIRD_PARTY_NOTICE
 
 External benchmark decisions and source references are recorded in `docs/EXTERNAL_BENCHMARK.md`.
 
+The previous production-readiness report is tracked to closure in `docs/REPORT_REMEDIATION_MATRIX.md`.
+
 ## Release Gate
 
 Run the full production gate from the workspace root:

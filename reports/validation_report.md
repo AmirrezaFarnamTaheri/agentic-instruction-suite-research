@@ -2,7 +2,7 @@
 
 Status: PASS
 
-Generated: 2026-06-14 17:32:12 +03:30
+Generated: 2026-06-14 17:48:59 +03:30
 Version: 1.2.0
 Skills: 87
 Release Type: Production release
@@ -19,37 +19,42 @@ License: AGPL-3.0-only
                   {
                       "name":  "generate-platform-packages",
                       "status":  "PASS",
-                      "seconds":  0.87
+                      "seconds":  0.83
                   },
                   {
                       "name":  "suite-validator",
                       "status":  "PASS",
-                      "seconds":  11.98
+                      "seconds":  10.21
                   },
                   {
                       "name":  "synthetic-smoke",
                       "status":  "PASS",
-                      "seconds":  4.14
+                      "seconds":  2.9
                   },
                   {
                       "name":  "node-routing-eval",
                       "status":  "PASS",
-                      "seconds":  0.13
+                      "seconds":  0.23
+                  },
+                  {
+                      "name":  "node-sbom",
+                      "status":  "PASS",
+                      "seconds":  0.14
                   },
                   {
                       "name":  "installer-apply-smoke",
                       "status":  "PASS",
-                      "seconds":  6.96
+                      "seconds":  8.52
                   },
                   {
                       "name":  "release-build",
                       "status":  "PASS",
-                      "seconds":  19.48
+                      "seconds":  38.89
                   },
                   {
                       "name":  "release-verify",
                       "status":  "PASS",
-                      "seconds":  6.49
+                      "seconds":  12.67
                   }
               ]
 }
@@ -111,7 +116,7 @@ Optional CAP workflows may run after user/task approval. Still use resource caps
 
 - Package: dist/portable-coding-agent-skill-suite-1.2.0
 - Zip: dist/portable-coding-agent-skill-suite-1.2.0.zip
-- Zip SHA256: 15B8AACC2DCC8E0E046555AA40BF2B859085871A72ABDBE65B539F7D5925C408
+- Zip SHA256: 157E19CA7D7DD5FA01090436D4CC8FA32318868D57864A9953F23A950482D09A
 
 ## Product Readiness Decision
 

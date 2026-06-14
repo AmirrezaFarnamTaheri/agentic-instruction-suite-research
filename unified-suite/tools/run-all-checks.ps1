@@ -49,6 +49,7 @@ Run-Step 'synthetic-smoke' { & $powerShellHost -NoProfile -ExecutionPolicy Bypas
 $nodeCmd = Get-Command node -ErrorAction SilentlyContinue
 if ($nodeCmd) {
   Run-Step 'node-routing-eval' { & $nodeCmd.Source (Join-Path $repoRoot 'tools/portable-suite.mjs') eval }
+  Run-Step 'node-sbom' { & $nodeCmd.Source (Join-Path $repoRoot 'tools/portable-suite.mjs') sbom --out reports/sbom.spdx.json }
 } else {
   throw 'Node.js is required for routing golden evals. Install Node.js >=18 or run CI setup-node.'
 }
@@ -112,7 +113,7 @@ $reportSummary = [ordered]@{
     smoke_tests = @('alpine CAP_OK','python:3.11-slim structured success','node:20-alpine v20.20.2')
   }
   canonical_policy = 'unified-suite/WORKSPACE_POLICY.md'
-  reports = @('reports/final_report.md','reports/validation_report.md','reports/final_report.json')
+  reports = @('reports/final_report.md','reports/validation_report.md','reports/final_report.json','reports/sbom.spdx.json')
 }
 
 $finalReport = @"
@@ -140,6 +141,7 @@ The release includes:
 - Synthetic smoke-test harness with script-backed skill checks.
 - Installer smoke test.
 - Release builder and verifier.
+- SPDX-style SBOM generation.
 - Optional CAP runtime support through Ubuntu WSL Podman.
 
 ## Final Validation Status

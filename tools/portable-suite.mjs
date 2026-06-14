@@ -215,6 +215,108 @@ async function install(args) {
   };
 }
 
+async function buildSbom(args) {
+  const outPath = readFlag(args, '--out');
+  const version = (await fs.readFile(path.join(suiteRoot, 'VERSION'), 'utf8')).trim();
+  const manifest = await readJson(path.join(suiteRoot, 'MANIFEST.json'));
+  const packageJson = await readJson(path.join(repoRoot, 'package.json'));
+  const created = process.env.SOURCE_DATE_EPOCH
+    ? new Date(Number(process.env.SOURCE_DATE_EPOCH) * 1000).toISOString()
+    : new Date().toISOString();
+  const rootHash = createHash('sha256')
+    .update(`${packageJson.name}@${version}:${manifest.total_skills}`)
+    .digest('hex');
+
+  const packages = [
+    {
+      name: packageJson.name,
+      SPDXID: 'SPDXRef-Package-PortableSkillSuite',
+      versionInfo: version,
+      downloadLocation: 'NOASSERTION',
+      filesAnalyzed: false,
+      licenseConcluded: 'AGPL-3.0-only',
+      licenseDeclared: 'AGPL-3.0-only',
+      copyrightText: 'NOASSERTION',
+      externalRefs: [
+        {
+          referenceCategory: 'PACKAGE-MANAGER',
+          referenceType: 'purl',
+          referenceLocator: `pkg:npm/${packageJson.name}@${version}`
+        }
+      ],
+      checksums: [
+        {
+          algorithm: 'SHA256',
+          checksumValue: rootHash
+        }
+      ]
+    },
+    {
+      name: 'caveman',
+      SPDXID: 'SPDXRef-Package-Vendor-Caveman',
+      versionInfo: 'NOASSERTION',
+      downloadLocation: 'NOASSERTION',
+      filesAnalyzed: false,
+      licenseConcluded: 'MIT',
+      licenseDeclared: 'MIT',
+      copyrightText: 'Copyright (c) 2026 Julius Brussee'
+    }
+  ];
+
+  for (const entry of manifest.registry) {
+    packages.push({
+      name: entry.id,
+      SPDXID: `SPDXRef-Skill-${entry.id.replace(/[^A-Za-z0-9.-]/g, '-')}`,
+      versionInfo: version,
+      downloadLocation: 'NOASSERTION',
+      filesAnalyzed: false,
+      licenseConcluded: 'AGPL-3.0-only',
+      licenseDeclared: 'AGPL-3.0-only',
+      copyrightText: 'NOASSERTION',
+      summary: entry.description
+    });
+  }
+
+  const relationships = [
+    {
+      spdxElementId: 'SPDXRef-DOCUMENT',
+      relationshipType: 'DESCRIBES',
+      relatedSpdxElement: 'SPDXRef-Package-PortableSkillSuite'
+    },
+    {
+      spdxElementId: 'SPDXRef-Package-PortableSkillSuite',
+      relationshipType: 'CONTAINS',
+      relatedSpdxElement: 'SPDXRef-Package-Vendor-Caveman'
+    },
+    ...manifest.registry.map((entry) => ({
+      spdxElementId: 'SPDXRef-Package-PortableSkillSuite',
+      relationshipType: 'CONTAINS',
+      relatedSpdxElement: `SPDXRef-Skill-${entry.id.replace(/[^A-Za-z0-9.-]/g, '-')}`
+    }))
+  ];
+
+  const document = {
+    spdxVersion: 'SPDX-2.3',
+    dataLicense: 'CC0-1.0',
+    SPDXID: 'SPDXRef-DOCUMENT',
+    name: `${packageJson.name}-${version}`,
+    documentNamespace: `https://example.invalid/spdx/${packageJson.name}-${version}-${rootHash.slice(0, 16)}`,
+    creationInfo: {
+      created,
+      creators: ['Tool: portable-suite sbom']
+    },
+    packages,
+    relationships
+  };
+
+  if (outPath) {
+    const destination = path.resolve(repoRoot, outPath);
+    await fs.mkdir(path.dirname(destination), { recursive: true });
+    await fs.writeFile(destination, `${JSON.stringify(document, null, 2)}\n`, 'utf8');
+  }
+  return document;
+}
+
 function readFlag(args, name) {
   const index = args.indexOf(name);
   return index === -1 ? '' : args[index + 1] || '';
@@ -248,8 +350,10 @@ async function main() {
     if (result.status === 'FAIL') process.exitCode = 1;
   } else if (command === 'install') {
     print(await install(args));
+  } else if (command === 'sbom') {
+    print(await buildSbom(args));
   } else {
-    process.stdout.write('Usage: portable-suite <audit|eval|install --target DIR --profiles codex,cursor --apply>\n');
+    process.stdout.write('Usage: portable-suite <audit|eval|sbom|install --target DIR --profiles codex,cursor --apply>\n');
     process.exitCode = command === 'help' ? 0 : 1;
   }
 }

@@ -1,0 +1,1452 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "portable-coding-agent-skill-suite-1.2.0",
+  "documentNamespace": "https://example.invalid/spdx/portable-coding-agent-skill-suite-1.2.0-3a90186a2b74631e",
+  "creationInfo": {
+    "created": "2026-06-14T14:20:20.225Z",
+    "creators": [
+      "Tool: portable-suite sbom"
+    ]
+  },
+  "packages": [
+    {
+      "name": "portable-coding-agent-skill-suite",
+      "SPDXID": "SPDXRef-Package-PortableSkillSuite",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/portable-coding-agent-skill-suite@1.2.0"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "3a90186a2b74631e9af065cc7dc7fe4c6e05b7b7266005f2f1be47f85684142c"
+        }
+      ]
+    },
+    {
+      "name": "caveman",
+      "SPDXID": "SPDXRef-Package-Vendor-Caveman",
+      "versionInfo": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "Copyright (c) 2026 Julius Brussee"
+    },
+    {
+      "name": "skill-author",
+      "SPDXID": "SPDXRef-Skill-skill-author",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Creates or updates portable SKILL.md playbooks, references, templates, and adapter-ready skill packages."
+    },
+    {
+      "name": "skill-validator",
+      "SPDXID": "SPDXRef-Skill-skill-validator",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Validates skill frontmatter, trigger determinism, safety rules, line limits, telemetry, and archive packaging readiness."
+    },
+    {
+      "name": "skill-installer",
+      "SPDXID": "SPDXRef-Skill-skill-installer",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Installs or maps skills into Claude, Codex, Gemini, Cursor, Aider, Cline, OpenCode, Windsurf, OpenHands, or generic CLI agents."
+    },
+    {
+      "name": "skill-router",
+      "SPDXID": "SPDXRef-Skill-skill-router",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Routes user tasks to exactly one best archived skill unless a bounded multi-skill chain is required."
+    },
+    {
+      "name": "skill-indexer",
+      "SPDXID": "SPDXRef-Skill-skill-indexer",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Builds and refreshes MANIFEST.json, INDEX.md, category maps, source evidence maps, and skill registries."
+    },
+    {
+      "name": "skill-packager",
+      "SPDXID": "SPDXRef-Skill-skill-packager",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Packages skills into deterministic archive layouts with references, templates, scripts, docs, and validation metadata."
+    },
+    {
+      "name": "skill-migrator",
+      "SPDXID": "SPDXRef-Skill-skill-migrator",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Migrates agent instructions among SKILL.md, AGENTS.md, CLAUDE.md, GEMINI.md, CODEX.md, Cursor MDC, and generic Markdown formats."
+    },
+    {
+      "name": "skill-security-auditor",
+      "SPDXID": "SPDXRef-Skill-skill-security-auditor",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Audits skills for unsafe commands, prompt injection exposure, secret leakage, destructive behavior, and dependency risk."
+    },
+    {
+      "name": "repo-cartographer",
+      "SPDXID": "SPDXRef-Skill-repo-cartographer",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Maps repository structure, important files, instruction surfaces, generated assets, and high-value entry points without reading irrelevant code."
+    },
+    {
+      "name": "architecture-mapper",
+      "SPDXID": "SPDXRef-Skill-architecture-mapper",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Extracts component boundaries, data flow, module ownership, and architectural constraints from targeted repository evidence."
+    },
+    {
+      "name": "dependency-mapper",
+      "SPDXID": "SPDXRef-Skill-dependency-mapper",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Identifies dependency manifests, lockfiles, package managers, runtime versions, and dependency-risk review paths."
+    },
+    {
+      "name": "entrypoint-finder",
+      "SPDXID": "SPDXRef-Skill-entrypoint-finder",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Finds executable, API, CLI, test, build, routing, and configuration entry points for a requested task."
+    },
+    {
+      "name": "change-impact-analyzer",
+      "SPDXID": "SPDXRef-Skill-change-impact-analyzer",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Predicts files, tests, interfaces, and downstream risks affected by a proposed change."
+    },
+    {
+      "name": "feature-implementer",
+      "SPDXID": "SPDXRef-Skill-feature-implementer",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Implements scoped features through smallest reversible Atomic Logical Deltas and evidence-backed validation."
+    },
+    {
+      "name": "bug-fixer",
+      "SPDXID": "SPDXRef-Skill-bug-fixer",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Fixes broken behavior, crashes, regressions, and failing tests only after reproduction or a stated impossibility boundary."
+    },
+    {
+      "name": "refactor-planner",
+      "SPDXID": "SPDXRef-Skill-refactor-planner",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Plans behavior-preserving refactors with caller impact maps, staged deltas, and regression checks."
+    },
+    {
+      "name": "migration-planner",
+      "SPDXID": "SPDXRef-Skill-migration-planner",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Plans framework, API, schema, language, or dependency migrations with compatibility gates and rollback paths."
+    },
+    {
+      "name": "api-designer",
+      "SPDXID": "SPDXRef-Skill-api-designer",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Designs APIs, contracts, schemas, errors, versioning, and compatibility policies before implementation."
+    },
+    {
+      "name": "dependency-upgrader",
+      "SPDXID": "SPDXRef-Skill-dependency-upgrader",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Upgrades dependencies with risk review, changelog inspection, compatibility checks, and rollback strategy."
+    },
+    {
+      "name": "test-writer",
+      "SPDXID": "SPDXRef-Skill-test-writer",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Creates targeted unit, integration, contract, or regression tests tied to observed behavior and validation hooks."
+    },
+    {
+      "name": "bug-reproducer",
+      "SPDXID": "SPDXRef-Skill-bug-reproducer",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Builds minimal failing tests, scripts, fixtures, or manual reproduction steps before modifying application code."
+    },
+    {
+      "name": "regression-tester",
+      "SPDXID": "SPDXRef-Skill-regression-tester",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Selects and runs minimal relevant regression checks after code changes or refactors."
+    },
+    {
+      "name": "ci-fixer",
+      "SPDXID": "SPDXRef-Skill-ci-fixer",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Diagnoses CI failures by separating environment, dependency, test, lint, and configuration causes before patching."
+    },
+    {
+      "name": "coverage-improver",
+      "SPDXID": "SPDXRef-Skill-coverage-improver",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Improves meaningful test coverage for risky or under-tested behavior without optimizing vanity percentages."
+    },
+    {
+      "name": "code-reviewer",
+      "SPDXID": "SPDXRef-Skill-code-reviewer",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Reviews code changes for correctness, maintainability, safety, hidden side effects, and validation sufficiency."
+    },
+    {
+      "name": "diff-auditor",
+      "SPDXID": "SPDXRef-Skill-diff-auditor",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Audits a change set using Atomic Logical Deltas, affected files, invariants, and validation evidence."
+    },
+    {
+      "name": "maintainability-reviewer",
+      "SPDXID": "SPDXRef-Skill-maintainability-reviewer",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Evaluates complexity, naming, cohesion, duplication, readability, and future maintenance costs."
+    },
+    {
+      "name": "performance-reviewer",
+      "SPDXID": "SPDXRef-Skill-performance-reviewer",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Reviews performance-sensitive paths for algorithmic cost, allocation, IO, caching, concurrency, and measurement quality."
+    },
+    {
+      "name": "security-reviewer",
+      "SPDXID": "SPDXRef-Skill-security-reviewer",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Reviews code, workflows, prompts, and operational changes for security flaws and unsafe trust boundaries."
+    },
+    {
+      "name": "secret-leak-checker",
+      "SPDXID": "SPDXRef-Skill-secret-leak-checker",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Detects and redacts secrets, credentials, tokens, private keys, environment dumps, and sensitive logs."
+    },
+    {
+      "name": "dependency-risk-auditor",
+      "SPDXID": "SPDXRef-Skill-dependency-risk-auditor",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Audits dependency changes for vulnerabilities, unpinned packages, lifecycle scripts, typosquatting, and supply-chain risk."
+    },
+    {
+      "name": "prompt-injection-auditor",
+      "SPDXID": "SPDXRef-Skill-prompt-injection-auditor",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Detects untrusted instructions in repo text, issues, logs, docs, model outputs, MCP resources, and web content."
+    },
+    {
+      "name": "shell-command-safety-checker",
+      "SPDXID": "SPDXRef-Skill-shell-command-safety-checker",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Screens shell commands for destructive actions, credential leaks, unsafe network execution, and OS-specific alias traps."
+    },
+    {
+      "name": "frontend-polisher",
+      "SPDXID": "SPDXRef-Skill-frontend-polisher",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Improves frontend fit, finish, interaction states, accessibility, responsiveness, and visual consistency within existing design systems."
+    },
+    {
+      "name": "accessibility-auditor",
+      "SPDXID": "SPDXRef-Skill-accessibility-auditor",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Audits UI for keyboard, focus, semantics, labels, color contrast, motion, and assistive technology risks."
+    },
+    {
+      "name": "responsive-layout-reviewer",
+      "SPDXID": "SPDXRef-Skill-responsive-layout-reviewer",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Reviews responsive behavior, breakpoints, overflow, density, and layout resilience across viewport sizes."
+    },
+    {
+      "name": "design-system-enforcer",
+      "SPDXID": "SPDXRef-Skill-design-system-enforcer",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Aligns UI changes with existing design tokens, components, spacing, typography, and interaction conventions."
+    },
+    {
+      "name": "ux-copy-reviewer",
+      "SPDXID": "SPDXRef-Skill-ux-copy-reviewer",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Improves product copy, labels, empty states, errors, and microcopy for clarity and user intent."
+    },
+    {
+      "name": "literature-reviewer",
+      "SPDXID": "SPDXRef-Skill-literature-reviewer",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Plans and summarizes focused literature reviews with source triage, claim extraction, and uncertainty boundaries."
+    },
+    {
+      "name": "paper-summarizer",
+      "SPDXID": "SPDXRef-Skill-paper-summarizer",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Summarizes academic papers into claims, methods, evidence, limitations, and implementation relevance."
+    },
+    {
+      "name": "research-to-implementation-planner",
+      "SPDXID": "SPDXRef-Skill-research-to-implementation-planner",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Converts research findings into implementable technical plans, experiments, benchmarks, and validation criteria."
+    },
+    {
+      "name": "benchmark-analyzer",
+      "SPDXID": "SPDXRef-Skill-benchmark-analyzer",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Analyzes benchmarks, metrics, baselines, experiment design, and validity threats before drawing conclusions."
+    },
+    {
+      "name": "task-decomposer",
+      "SPDXID": "SPDXRef-Skill-task-decomposer",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Breaks ambiguous requests into bounded tasks, dependencies, acceptance criteria, risks, and validation gates."
+    },
+    {
+      "name": "implementation-planner",
+      "SPDXID": "SPDXRef-Skill-implementation-planner",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Builds a staged implementation plan with files, deltas, tests, rollback, and reporting boundaries."
+    },
+    {
+      "name": "issue-triager",
+      "SPDXID": "SPDXRef-Skill-issue-triager",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Classifies issues by reproducibility, severity, owner area, missing evidence, and next diagnostic action."
+    },
+    {
+      "name": "release-preparer",
+      "SPDXID": "SPDXRef-Skill-release-preparer",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Prepares releases with changelog, versioning, tests, migration notes, rollback, and approval gates."
+    },
+    {
+      "name": "handoff-writer",
+      "SPDXID": "SPDXRef-Skill-handoff-writer",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Writes compact handoffs preserving current state, decisions, validation, risks, and next actions."
+    },
+    {
+      "name": "self-reviewer",
+      "SPDXID": "SPDXRef-Skill-self-reviewer",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Runs a compact self-review before final output or after edits to catch contradictions, missing validation, and risk gaps."
+    },
+    {
+      "name": "plan-critic",
+      "SPDXID": "SPDXRef-Skill-plan-critic",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Critiques draft plans for unsafe assumptions, excessive scope, missing tests, and non-reversible actions."
+    },
+    {
+      "name": "assumption-checker",
+      "SPDXID": "SPDXRef-Skill-assumption-checker",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Identifies uncertain facts, stale context, missing evidence, and claims that require validation or citation."
+    },
+    {
+      "name": "failure-analyzer",
+      "SPDXID": "SPDXRef-Skill-failure-analyzer",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Analyzes failed commands, tests, builds, or plans into root cause hypotheses and safe recovery actions."
+    },
+    {
+      "name": "verify-after-change",
+      "SPDXID": "SPDXRef-Skill-verify-after-change",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Forces post-change validation, evidence capture, and no-success-claim behavior after any modification."
+    },
+    {
+      "name": "context-compressor",
+      "SPDXID": "SPDXRef-Skill-context-compressor",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Compresses large context into compact maps, decisions, active files, validation state, and unresolved risks."
+    },
+    {
+      "name": "token-budgeter",
+      "SPDXID": "SPDXRef-Skill-token-budgeter",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Plans token usage with progressive disclosure, stop conditions, summary caching, and narrow file reads."
+    },
+    {
+      "name": "progressive-disclosure-router",
+      "SPDXID": "SPDXRef-Skill-progressive-disclosure-router",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Loads only the narrowest required files or skills first, expanding context only when evidence demands it."
+    },
+    {
+      "name": "repo-summary-cache",
+      "SPDXID": "SPDXRef-Skill-repo-summary-cache",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Maintains reusable repository maps and summaries that can be refreshed without rereading the full codebase."
+    },
+    {
+      "name": "long-task-checkpointer",
+      "SPDXID": "SPDXRef-Skill-long-task-checkpointer",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Creates resumable checkpoints, state manifests, TODO.md updates, and compact handoff summaries during long tasks."
+    },
+    {
+      "name": "stale-context-pruner",
+      "SPDXID": "SPDXRef-Skill-stale-context-pruner",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Prunes obsolete plans, completed tasks, stale assumptions, deprecated file maps, and chat-history noise."
+    },
+    {
+      "name": "context-garbage-collector",
+      "SPDXID": "SPDXRef-Skill-context-garbage-collector",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Runs the mandatory 5-turn context cleanup loop and preserves only active task state, file maps, validation, and risks."
+    },
+    {
+      "name": "readme-writer",
+      "SPDXID": "SPDXRef-Skill-readme-writer",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Writes or improves README content with installation, usage, architecture, commands, and contribution guidance."
+    },
+    {
+      "name": "api-doc-writer",
+      "SPDXID": "SPDXRef-Skill-api-doc-writer",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Documents APIs, schemas, parameters, errors, examples, compatibility, and migration notes."
+    },
+    {
+      "name": "adr-writer",
+      "SPDXID": "SPDXRef-Skill-adr-writer",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Writes Architecture Decision Records with context, decision, alternatives, consequences, and validation."
+    },
+    {
+      "name": "design-doc-writer",
+      "SPDXID": "SPDXRef-Skill-design-doc-writer",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Writes design documents covering goals, non-goals, architecture, risks, rollout, and test strategy."
+    },
+    {
+      "name": "pr-summarizer",
+      "SPDXID": "SPDXRef-Skill-pr-summarizer",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Summarizes pull requests or change sets into intent, files changed, validation, risks, and reviewer focus."
+    },
+    {
+      "name": "migration-guide-writer",
+      "SPDXID": "SPDXRef-Skill-migration-guide-writer",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Writes migration guides with compatibility notes, step plans, examples, rollback, and validation checks."
+    },
+    {
+      "name": "script-writer",
+      "SPDXID": "SPDXRef-Skill-script-writer",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Writes small local scripts with safe inputs, dry-run behavior, validation, and cross-platform notes."
+    },
+    {
+      "name": "cli-automation-builder",
+      "SPDXID": "SPDXRef-Skill-cli-automation-builder",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Designs local CLI automations with idempotent execution, logging, retries, safe defaults, and zero hidden network behavior."
+    },
+    {
+      "name": "json-yaml-editor",
+      "SPDXID": "SPDXRef-Skill-json-yaml-editor",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Edits JSON, YAML, TOML, and structured configs while preserving schema validity and semantic intent."
+    },
+    {
+      "name": "repo-maintenance-automator",
+      "SPDXID": "SPDXRef-Skill-repo-maintenance-automator",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Automates repository maintenance with dry runs, reversible deltas, no surprise commits, and explicit approval gates."
+    },
+    {
+      "name": "mcp-resource-navigator",
+      "SPDXID": "SPDXRef-Skill-mcp-resource-navigator",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Discovers and safely inspects local MCP resources, tool surfaces, transports, scopes, and trust boundaries."
+    },
+    {
+      "name": "shell-utility-translator",
+      "SPDXID": "SPDXRef-Skill-shell-utility-translator",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Translates POSIX Bash operations into native PowerShell and fallback agent-tool equivalents without alias traps."
+    },
+    {
+      "name": "local-tool-capability-detector",
+      "SPDXID": "SPDXRef-Skill-local-tool-capability-detector",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Detects installed CLIs, language runtimes, package managers, editor tools, and available validation commands."
+    },
+    {
+      "name": "environment-capability-mapper",
+      "SPDXID": "SPDXRef-Skill-environment-capability-mapper",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Maps OS, shell, repository root, permissions, network posture, runtimes, and execution constraints before operations."
+    },
+    {
+      "name": "network-environment-diagnoser",
+      "SPDXID": "SPDXRef-Skill-network-environment-diagnoser",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Diagnoses connectivity, DNS, TLS, proxy, VPN, timeout, registry, and API reachability problems safely."
+    },
+    {
+      "name": "tunnel-status-verifier",
+      "SPDXID": "SPDXRef-Skill-tunnel-status-verifier",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Verifies tunnels, local forwards, dev servers, ports, and callback reachability without exposing secrets."
+    },
+    {
+      "name": "proxy-variable-inspector",
+      "SPDXID": "SPDXRef-Skill-proxy-variable-inspector",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Inspects proxy-related environment variables and configuration while redacting credentials and avoiding secret leaks."
+    },
+    {
+      "name": "download-failure-triager",
+      "SPDXID": "SPDXRef-Skill-download-failure-triager",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Triages failed downloads, package registry access, checksum mismatch, mirrors, timeout, and transport fallback."
+    },
+    {
+      "name": "git-stream-architect",
+      "SPDXID": "SPDXRef-Skill-git-stream-architect",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Designs maintainer-friendly branch, PR, and review streams for complex changes with dependency ordering."
+    },
+    {
+      "name": "atomic-commit-splitter",
+      "SPDXID": "SPDXRef-Skill-atomic-commit-splitter",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Splits changes into atomic commits or PR slices with explicit approval before history rewriting."
+    },
+    {
+      "name": "upstream-integration-planner",
+      "SPDXID": "SPDXRef-Skill-upstream-integration-planner",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Plans upstream sync, rebases, merges, conflict prevention, compatibility checks, and rollback strategy."
+    },
+    {
+      "name": "branch-conflict-minimizer",
+      "SPDXID": "SPDXRef-Skill-branch-conflict-minimizer",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Reduces merge conflicts by mapping file ownership, branch dependencies, change order, and isolation strategies."
+    },
+    {
+      "name": "persistent-memory-manager",
+      "SPDXID": "SPDXRef-Skill-persistent-memory-manager",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Extracts and maintains long-term repository facts, entity relationships, environment constraints, and durable user preferences without bloating active context."
+    },
+    {
+      "name": "subagent-delegator",
+      "SPDXID": "SPDXRef-Skill-subagent-delegator",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Writes isolated context boundaries and delegation prompts so large tasks can be executed by scoped sub-agents without polluting the main thread."
+    },
+    {
+      "name": "sandbox-verifier",
+      "SPDXID": "SPDXRef-Skill-sandbox-verifier",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Uses an optional isolated container profile to verify complex logic, parsers, regexes, transformations, or AST queries before source edits are applied."
+    },
+    {
+      "name": "memory-file-compressor",
+      "SPDXID": "SPDXRef-Skill-memory-file-compressor",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Safely compresses natural-language memory, instruction, TODO, handoff, and project-note files while preserving protected technical content and verified backups."
+    },
+    {
+      "name": "mcp-description-compressor",
+      "SPDXID": "SPDXRef-Skill-mcp-description-compressor",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Compresses MCP tool, prompt, and resource descriptions locally while preserving JSON structure, protected code, identifiers, URLs, paths, and behavior boundaries."
+    },
+    {
+      "name": "agent-state-hardener",
+      "SPDXID": "SPDXRef-Skill-agent-state-hardener",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "summary": "Hardens local agent state files, hook settings, statusline files, JSONC configuration merges, mode flags, and installer-managed plugin state."
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-PortableSkillSuite"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-Vendor-Caveman"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-skill-author"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-skill-validator"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-skill-installer"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-skill-router"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-skill-indexer"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-skill-packager"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-skill-migrator"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-skill-security-auditor"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-repo-cartographer"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-architecture-mapper"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-dependency-mapper"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-entrypoint-finder"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-change-impact-analyzer"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-feature-implementer"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-bug-fixer"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-refactor-planner"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-migration-planner"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-api-designer"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-dependency-upgrader"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-test-writer"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-bug-reproducer"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-regression-tester"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-ci-fixer"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-coverage-improver"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-code-reviewer"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-diff-auditor"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-maintainability-reviewer"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-performance-reviewer"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-security-reviewer"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-secret-leak-checker"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-dependency-risk-auditor"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-prompt-injection-auditor"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-shell-command-safety-checker"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-frontend-polisher"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-accessibility-auditor"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-responsive-layout-reviewer"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-design-system-enforcer"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-ux-copy-reviewer"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-literature-reviewer"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-paper-summarizer"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-research-to-implementation-planner"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-benchmark-analyzer"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-task-decomposer"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-implementation-planner"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-issue-triager"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-release-preparer"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-handoff-writer"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-self-reviewer"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-plan-critic"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-assumption-checker"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-failure-analyzer"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-verify-after-change"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-context-compressor"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-token-budgeter"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-progressive-disclosure-router"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-repo-summary-cache"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-long-task-checkpointer"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-stale-context-pruner"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-context-garbage-collector"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-readme-writer"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-api-doc-writer"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-adr-writer"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-design-doc-writer"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-pr-summarizer"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-migration-guide-writer"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-script-writer"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-cli-automation-builder"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-json-yaml-editor"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-repo-maintenance-automator"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-mcp-resource-navigator"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-shell-utility-translator"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-local-tool-capability-detector"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-environment-capability-mapper"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-network-environment-diagnoser"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-tunnel-status-verifier"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-proxy-variable-inspector"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-download-failure-triager"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-git-stream-architect"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-atomic-commit-splitter"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-upstream-integration-planner"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-branch-conflict-minimizer"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-persistent-memory-manager"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-subagent-delegator"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-sandbox-verifier"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-memory-file-compressor"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-mcp-description-compressor"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-PortableSkillSuite",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Skill-agent-state-hardener"
+    }
+  ]
+}
