@@ -11,7 +11,8 @@
     "audit": "node tools/portable-suite.mjs audit",
     "eval": "node tools/portable-suite.mjs eval",
     "sbom": "node tools/portable-suite.mjs sbom --out reports/sbom.spdx.json",
-    "install:dry-run": "node tools/portable-suite.mjs install"
+    "install:dry-run": "node tools/portable-suite.mjs install",
+    "test": "node --test tools/portable-suite.test.mjs"
   },
   "engines": {
     "node": ">=18"

@@ -5,7 +5,7 @@ Consolidated audit trail. Read in this order.
 | # | Document | Scope |
 |---|---|---|
 | 1 | `reports/PRODUCTION_AUDIT_2026-06-15.md` | Core production audit — findings F1–F14, plan to v1.3.0, structure cleanup, official base-spec compliance (100%). |
-| 2 | `reports/DEEP_AUDIT_ADDENDUM_2026-06-15.md` | Independent verification of #1 + net-new N1–N6 (SAST, CoC, placeholders, npm trusted publishing, experimental allowed-tools). |
+| 2 | `reports/DEEP_AUDIT_ADDENDUM_2026-06-15.md` | Independent verification of #1 + net-new N1–N6 (SAST, CoC, dummy values, npm trusted publishing, experimental allowed-tools). |
 | 3 | `reports/PEER_BENCHMARK_2026-06-15.md` | 7 peer repos + official vendor docs (Anthropic/OpenAI/Google/Cursor/Amazon); portable patterns; net-new N7–N15; what's missed (hooks, profiles, agents, commands). |
 | 4 | `reports/validation_report.md`, `final_report.{md,json}`, `sbom.spdx.json` | Project-generated release evidence (self-attested; CI should re-author). |
 

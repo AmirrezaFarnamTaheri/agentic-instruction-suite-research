@@ -3,9 +3,9 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "portable-coding-agent-skill-suite-1.2.0",
-  "documentNamespace": "https://example.invalid/spdx/portable-coding-agent-skill-suite-1.2.0-3a90186a2b74631e",
+  "documentNamespace": "https://github.com/AmirrezaFarnamTaheri/agentic-instruction-suite-research/spdx/portable-coding-agent-skill-suite-1.2.0-3a90186a2b74631e",
   "creationInfo": {
-    "created": "2026-06-15T00:05:47.047Z",
+    "created": "2026-06-15T18:11:07.772Z",
     "creators": [
       "Tool: portable-suite sbom"
     ]

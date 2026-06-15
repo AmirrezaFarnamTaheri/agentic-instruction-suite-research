@@ -144,6 +144,66 @@ async function audit() {
     add(results, 'warning', 'dist_hash', 'release zip not present; run the release gate before publishing');
   }
 
+  // 1. Check for dummy strings (finding N3/N5)
+  const dummyStrings = ['@owner', 'example.invalid'];
+  const dummyFiles = [];
+  const gitRoot = path.join(repoRoot, '.git');
+  const nodeModulesRoot = path.join(repoRoot, 'node_modules');
+  const reportsRoot = path.join(repoRoot, 'reports');
+  for (const file of allFiles) {
+    if (!textExtensions.has(path.extname(file).toLowerCase()) || isInside(file, vendorRoot) || isInside(file, distRoot) || isInside(file, gitRoot) || isInside(file, nodeModulesRoot) || isInside(file, reportsRoot) || file === toolPath || file.endsWith('scaffold-evals.js')) continue;
+    const content = await fs.readFile(file, 'utf8');
+    for (const dummy of dummyStrings) {
+      if (content.includes(dummy)) {
+        dummyFiles.push(`${rel(file)} (${dummy})`);
+      }
+    }
+  }
+  if (dummyFiles.length) add(results, 'error', 'dummy_strings', `Dummy/placeholder strings found in: ${dummyFiles.join(', ')}`);
+  else add(results, 'pass', 'dummy_strings', 'no dummy/placeholder strings found in active source files');
+
+  // 2. Check for missing allowed-tools on high-risk skills (finding N5)
+  const missingAllowedTools = [];
+  for (const entry of manifest.registry) {
+    if (entry.risk_level === 'high') {
+      const skillFile = path.join(repoRoot, 'unified-suite', entry.path);
+      if (await exists(skillFile)) {
+        const content = await fs.readFile(skillFile, 'utf8');
+        if (!content.includes('allowed-tools') && !content.includes('allowed_tools')) {
+          missingAllowedTools.push(entry.id);
+        }
+      }
+    }
+  }
+  if (missingAllowedTools.length) add(results, 'warning', 'allowed_tools_high_risk', `High-risk skills missing allowed-tools boundary: ${missingAllowedTools.join(', ')}`);
+  else add(results, 'pass', 'allowed_tools_high_risk', 'all high-risk skills specify allowed-tools boundaries');
+
+  // 3. Check for tag-pinned actions (finding F8/N5)
+  const tagPinned = [];
+  const workflowDir = path.join(repoRoot, '.github', 'workflows');
+  if (await exists(workflowDir)) {
+    const workflows = await fs.readdir(workflowDir);
+    for (const file of workflows) {
+      if (!file.endsWith('.yml') && !file.endsWith('.yaml')) continue;
+      const filePath = path.join(workflowDir, file);
+      const content = await fs.readFile(filePath, 'utf8');
+      const lines = content.split('\n');
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        const match = line.match(/^\s*uses:\s*([^\s@]+)@([^\s]+)/);
+        if (match) {
+          const action = match[1];
+          const ref = match[2];
+          if (!/^[a-fA-F0-9]{40}$/.test(ref)) {
+            tagPinned.push(`${file}:${i + 1} (${action}@${ref})`);
+          }
+        }
+      }
+    }
+  }
+  if (tagPinned.length) add(results, 'warning', 'action_pinning', `Tag-pinned GitHub Actions found (use 40-char commit SHAs): ${tagPinned.join(', ')}`);
+  else add(results, 'pass', 'action_pinning', 'all GitHub Actions are pinned to 40-char commit SHAs');
+
   return summarize(results, version);
 }
 
@@ -300,7 +360,7 @@ async function buildSbom(args) {
     dataLicense: 'CC0-1.0',
     SPDXID: 'SPDXRef-DOCUMENT',
     name: `${packageJson.name}-${version}`,
-    documentNamespace: `https://example.invalid/spdx/${packageJson.name}-${version}-${rootHash.slice(0, 16)}`,
+    documentNamespace: `https://github.com/AmirrezaFarnamTaheri/agentic-instruction-suite-research/spdx/${packageJson.name}-${version}-${rootHash.slice(0, 16)}`,
     creationInfo: {
       created,
       creators: ['Tool: portable-suite sbom']
@@ -338,6 +398,8 @@ function print(result) {
   process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
 }
 
+export { exists, readJson, listFiles, sha256, isInside, routePrompt, runEval, install, buildSbom };
+
 async function main() {
   const [command = 'help', ...args] = process.argv.slice(2);
   if (command === 'audit') {
@@ -358,7 +420,16 @@ async function main() {
   }
 }
 
-main().catch((error) => {
-  process.stderr.write(`${error.stack || error.message}\n`);
-  process.exitCode = 1;
-});
+const isMain = process.argv[1] && (
+  process.argv[1] === fileURLToPath(import.meta.url) ||
+  path.basename(process.argv[1]) === 'portable-suite.mjs' ||
+  process.argv[1].endsWith('portable-suite.mjs')
+);
+
+if (isMain) {
+  main().catch((error) => {
+    process.stderr.write(`${error.stack || error.message}\n`);
+    process.exitCode = 1;
+  });
+}
+

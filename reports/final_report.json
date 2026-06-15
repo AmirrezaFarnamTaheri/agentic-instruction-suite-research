@@ -7,7 +7,7 @@
     "total_skills":  87,
     "package":  "dist/portable-coding-agent-skill-suite-1.2.0",
     "zip":  "dist/portable-coding-agent-skill-suite-1.2.0.zip",
-    "zip_sha256":  "D869C5B5A75C246BC557F42CE060A7A9CF3DBA72F648F7EBF9F8935CEF6A081F",
+    "zip_sha256":  "F92B76FE26833F535E4E0F5CF94CD69DD1A41636EB059CA6F10EAC0B0DE30F83",
     "validation":  {
                        "status":  "PASS",
                        "errors":  0,

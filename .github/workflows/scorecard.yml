@@ -17,19 +17,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
         with:
           persist-credentials: false
 
       - name: Run Scorecard
-        uses: ossf/scorecard-action@v2.4.0
+        uses: ossf/scorecard-action@0864cfd89198a0eb017d23d8c202c46f14092b67 # v2.4.0
         with:
           results_file: scorecard.json
           results_format: json
           publish_results: false
 
       - name: Upload Scorecard result
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@0b2256b8c012f0b909822448014c6574966a47ba # v4.4.0
         with:
           name: scorecard
           path: scorecard.json

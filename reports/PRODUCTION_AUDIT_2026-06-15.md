@@ -70,7 +70,7 @@ Ranked by production impact. G-prefixed items are *new* (not in the project's ex
 
 **F6. `compatibility` table claims are unverified.** Each skill's frontmatter declares `claude_code: compatible`, `cursor: adapter_needed`, etc. There is no smoke test that actually loads a representative skill into each host (or its adapter) to confirm the claim. These are assertions without evidence — exactly the thing the suite's own skills tell agents never to do.
 
-**F7. Telemetry is a static markdown comment.** Every SKILL.md ends with `invocation_count: 0` and `performance_yield: Unknown`. The "telemetry model" is documentation, not instrumentation — nothing increments these. Either wire a real counter (even a local JSONL log the agent appends to) or rename it to "telemetry placeholder" so it's not mistaken for live data.
+**F7. Telemetry is a static markdown comment.** Every SKILL.md ends with `invocation_count: 0` and `performance_yield: Unknown`. The "telemetry model" is documentation, not instrumentation — nothing increments these. Either wire a real counter (even a local JSONL log the agent appends to) or rename it to "telemetry stub" so it's not mistaken for live data.
 
 ### Tier 3 — Distribution & supply chain hardening
 
@@ -121,7 +121,7 @@ Phased, each phase independently shippable. Effort is rough engineering-days.
 ### Phase 2 — Spec conformance & integrity. ~2–3 days
 5. **Spec-conformance validator + `allowed-tools`:** lock in the now-verified 100% base-spec compliance with an automated check (name/description rules), document the extended keys as a named superset, and add the official `allowed-tools` field to `medium`/`high` risk skills to make the safety boundary enforced rather than prose-only. (**F5**)
 6. **Host-compatibility smoke matrix:** for each declared host (or its adapter), load one representative skill and confirm it parses/activates; downgrade any unverifiable claim to `unverified`. (**F6**)
-7. **Resolve telemetry honestly:** either wire a real local invocation counter (append-only JSONL the agent writes) or relabel the block as a placeholder so it isn't read as live data. (**F7**)
+7. **Resolve telemetry honestly:** either wire a real local invocation counter (append-only JSONL the agent writes) or relabel the block as a stub so it isn't read as live data. (**F7**)
 
 ### Phase 3 — Supply-chain & distribution hardening. ~2–3 days
 8. **Pin all GitHub Actions to full commit SHAs** with a comment naming the version; let Dependabot bump them. (**F8**)

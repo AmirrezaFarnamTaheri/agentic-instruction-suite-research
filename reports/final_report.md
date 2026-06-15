@@ -68,7 +68,7 @@ Current release:
 
 - Package: dist/portable-coding-agent-skill-suite-1.2.0
 - Zip: dist/portable-coding-agent-skill-suite-1.2.0.zip
-- Zip SHA256: D869C5B5A75C246BC557F42CE060A7A9CF3DBA72F648F7EBF9F8935CEF6A081F
+- Zip SHA256: F92B76FE26833F535E4E0F5CF94CD69DD1A41636EB059CA6F10EAC0B0DE30F83
 
 ## Production Status
 

@@ -25,6 +25,10 @@ risk_level: high
 read_before_execution: true
 max_lines: 500
 telemetry_id: repo-maintenance-automator
+allowed-tools:
+  - read_file
+  - write_file
+  - run_command
 ---
 
 # Repo Maintenance Automator

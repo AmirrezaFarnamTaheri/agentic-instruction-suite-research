@@ -24,6 +24,10 @@ risk_level: high
 read_before_execution: true
 max_lines: 500
 telemetry_id: skill-security-auditor
+allowed-tools:
+  - read_file
+  - write_file
+  - run_command
 ---
 
 # Skill Security Auditor

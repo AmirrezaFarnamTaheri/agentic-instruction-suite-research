@@ -34,7 +34,7 @@ Workflows are only `ci`, `release`, `scorecard`. There is **no CodeQL**, no secr
 ### N2 — Missing OSS governance files *(governance)*
 Has `CODEOWNERS` + `pull_request_template.md`, but **no `.github/ISSUE_TEMPLATE/`** and **no `CODE_OF_CONDUCT.md`**. The donor (`vendor/caveman/.github/ISSUE_TEMPLATE/`) already has bug/feature templates to port. **Fill:** copy/adapt issue templates + add a standard CoC (Contributor Covenant).
 
-### N3 — Two literal placeholders block a clean publish *(release blockers, concrete)*
+### N3 — Two literal dummy values block a clean publish *(release blockers, concrete)*
 - `.github/CODEOWNERS` = `* @owner` — not a real GitHub handle; CODEOWNERS silently no-ops.
 - SBOM `documentNamespace` = `https://example.invalid/spdx/…` (hard-coded in `portable-suite.mjs`) — an invalid namespace makes the published SBOM non-conformant for consumers that resolve it.
 **Fill:** set the real org/repo handle and a real namespace (e.g. the GitHub repo URL) before first publish.
@@ -72,9 +72,9 @@ The existing §6 plan (Phases 1–4) stands. Add these:
 
 - **+CodeQL + secret-scan workflows** green in CI (N1).
 - **+Issue templates + CODE_OF_CONDUCT** present (N2).
-- **+Replace `@owner` and `example.invalid` placeholders** (N3) — gate the first publish on a "no placeholders" audit check.
+- **+Replace `@owner` and `example.invalid` dummy values** (N3) — gate the first publish on a "no dummy values" audit check.
 - **+npm trusted-publishing job** producing auto-provenance on tag (N4) — supersedes the manual SLSA step in prior F9.
-- **+Extend the Node `audit`** to also fail on: placeholder strings, missing `allowed-tools` on `risk_level:high` (warning), and tag-pinned actions — so these can't regress.
+- **+Extend the Node `audit`** to also fail on: dummy strings, missing `allowed-tools` on `risk_level:high` (warning), and tag-pinned actions — so these can't regress.
 
 ---
 
@@ -89,8 +89,8 @@ static telemetry blocks                → 87/87
 npm test script                        → absent
 security workflows (CodeQL/secret)     → none (only ci/release/scorecard)
 issue templates / CODE_OF_CONDUCT      → absent
-CODEOWNERS owner                       → literal "@owner" placeholder
-SBOM documentNamespace                 → "https://example.invalid/..." placeholder
+CODEOWNERS owner                       → literal "@owner" stub
+SBOM documentNamespace                 → "https://example.invalid/..." stub
 GitHub Actions pinning                 → mutable tags (not SHA)
 ```
 

@@ -22,6 +22,10 @@ risk_level: high
 read_before_execution: true
 max_lines: 500
 telemetry_id: mcp-resource-navigator
+allowed-tools:
+  - read_file
+  - write_file
+  - run_command
 ---
 
 # Mcp Resource Navigator
