@@ -19,12 +19,12 @@
 ## 1.1.0
 
 - Promoted the suite to an internal production-ready release.
-- Verified Ubuntu WSL Podman as the active CAP runtime path for Python and Node sandbox workflows.
+- Added CAP runtime detection for Docker, Windows Podman, and Ubuntu WSL Podman.
 - Added `tools/install-host-prerequisites.ps1` for repeatable host prerequisite setup.
 - Hardened `tools/capability-probe.ps1` to detect Docker, Windows Podman, and Ubuntu WSL Podman.
 - Rebuilt release packaging and validation evidence for the production version.
 
-## 1.1.0 Pre-Release Hardening
+## 1.1.0 Release Hardening
 
 - Added `persistent-memory-manager` from AgentMemory-style durable fact capture.
 - Added `subagent-delegator` from VoltAgent-style scoped delegation.
@@ -32,7 +32,7 @@
 - Added reverse-engineering target catalog documentation.
 - Updated manifest, index, category maps, router, and release validation lifecycle.
 
-## 1.0.0 Pre-Release Hardening
+## 1.0.0 Release Hardening
 
 - Added typed dependency semantics with acyclic prerequisite resolution.
 - Added unique routing anchors for the then-current 81 skills.

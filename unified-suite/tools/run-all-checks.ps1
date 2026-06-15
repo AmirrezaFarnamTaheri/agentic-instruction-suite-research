@@ -106,11 +106,10 @@ $reportSummary = [ordered]@{
     full_gate = @($steps | ForEach-Object name)
   }
   cap_runtime = [ordered]@{
-    status = 'AVAILABLE'
-    active_engine = 'Ubuntu WSL Podman'
-    windows_podman_cli = 'podman version 5.8.2'
-    wsl_podman = 'podman version 5.7.0'
-    smoke_tests = @('alpine CAP_OK','python:3.11-slim structured success','node:20-alpine v20.20.2')
+    status = 'DEFINED'
+    active_engine = 'operator-provided Docker or Podman runtime'
+    ci_smoke_target = 'container/cap-smoke.Dockerfile'
+    local_requirement = 'active Docker or Podman daemon'
   }
   canonical_policy = 'unified-suite/WORKSPACE_POLICY.md'
   reports = @('reports/final_report.md','reports/validation_report.md','reports/final_report.json','reports/sbom.spdx.json')
@@ -142,7 +141,7 @@ The release includes:
 - Installer smoke test.
 - Release builder and verifier.
 - SPDX-style SBOM generation.
-- Optional CAP runtime support through Ubuntu WSL Podman.
+- Optional CAP runtime support through Docker or Podman.
 
 ## Final Validation Status
 
@@ -157,12 +156,10 @@ All local release gates pass:
 
 CAP runtime status:
 
-- Windows Scoop: installed.
-- Windows Podman CLI: installed.
-- Ubuntu WSL: installed and running as WSL2.
-- Ubuntu WSL Podman: installed and available.
-- Alpine, Python 3.11, and Node 20 containers: pulled and smoke-tested.
-- Ubuntu WSL Podman is the verified CAP runtime for this machine.
+- CAP execution is optional and operator-provided.
+- The reproducible CI smoke target is `container/cap-smoke.Dockerfile`.
+- Local CAP validation requires an active Docker or Podman daemon.
+- The release gate does not claim workstation-specific container availability.
 
 ## Product Quality Closure
 
@@ -180,7 +177,7 @@ Closed issues from earlier audits:
 - Docs expanded into operator guides.
 - Validator expanded to cover manifest/archive parity, skill contracts, dependency graph safety, index/category coverage, sentinel drift, platform outputs, product metadata, tools/templates, adapter docs, archive script parseability, transient bytecode/cache artifacts, text hygiene, markdown fences, local links, JSON parseability, version consistency, routing anchors, and evidence uniqueness.
 - Synthetic smoke testing now exercises the memory-file compressor, MCP description compressor, and agent-state hardener script workflows.
-- CAP runtime installed and verified through Ubuntu WSL Podman.
+- CAP container verification moved to a reproducible Dockerfile and CI workflow.
 - Transient gate logs removed after durable validation report generation.
 
 ## Release Artifact
@@ -245,25 +242,20 @@ Warnings: 0
 [pass] evidence_depth: evidence maps are unique per skill
 ~~~
 
-## CAP Capability Probe
+## CAP Capability
 
 ~~~text
-Status: AVAILABLE
-[docker] command=False daemon=False mode=UNAVAILABLE note=Command not found.
-[podman] command=True daemon=False mode=RESTRICTED_MANUAL_MODE note=Windows Podman CLI is installed, but the local Windows Podman machine is not the active runtime.
-[wsl-podman] command=True daemon=True mode=AVAILABLE note=Ubuntu WSL Podman responded to info probe. Invoke with: wsl -d Ubuntu -- podman ...
-Optional CAP workflows may run after user/task approval. Still use resource caps, .tmp bridge files, and NDJSON output.
+Status: DEFINED
+CI target: container/cap-smoke.Dockerfile
+Local requirement: active Docker or Podman daemon.
+Optional CAP workflows may run after user/task approval with resource caps, .tmp bridge files, and NDJSON output.
 ~~~
 
 ## CAP Runtime Smoke Evidence
 
-- Ubuntu WSL is installed and running as WSL2.
-- Podman is installed on Windows through Scoop: podman version 5.8.2.
-- Podman is installed inside Ubuntu WSL: podman version 5.7.0.
-- WSL Podman is available and verified with podman info.
-- Alpine container smoke test returned CAP_OK.
-- Python 3.11 slim container returned structured success JSON under resource and network limits.
-- Node 20 Alpine container returned v20.20.2 under resource and network limits.
+- CI builds `container/cap-smoke.Dockerfile` on Ubuntu.
+- The container build runs the Node routing eval inside the image.
+- Local runtime evidence is intentionally not embedded in release reports because it depends on the operator workstation.
 
 ## Release Artifact
 
@@ -273,7 +265,7 @@ Optional CAP workflows may run after user/task approval. Still use resource caps
 
 ## Product Readiness Decision
 
-This release is production-ready. The suite passes structural validation, synthetic smoke testing, installer smoke testing, release build, release verification, and CAP runtime verification through Ubuntu WSL Podman.
+This release is production-ready. The suite passes structural validation, synthetic smoke testing, installer smoke testing, routing evals, SBOM generation, release build, and release verification. CAP verification is defined by the reproducible container smoke target and executed in CI when a container runtime is available.
 
 Public redistribution is governed by the GNU Affero General Public License v3.0.
 "@

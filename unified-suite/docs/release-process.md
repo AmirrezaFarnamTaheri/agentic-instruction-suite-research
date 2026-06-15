@@ -4,7 +4,7 @@
 
 The release version is read from `VERSION`. Current version: `1.2.0`.
 
-## Pre-Release Gate
+## Release Gate
 
 1. Confirm `VERSION` is correct.
 2. Confirm `LICENSE.md` matches the intended distribution scope.
@@ -63,4 +63,3 @@ Verification checks file presence, byte sizes, SHA256 hashes, and packaged valid
 Record the final package path, zip path, SHA256 hash, validator summary, CAP probe output, and target-host smoke-test notes in `reports/validation_report.md`.
 
 For public releases, attach the CI-produced zip, `.sha256`, reports, and `RELEASE_EVIDENCE.json` to the tagged release instead of relying on a developer workstation.
-

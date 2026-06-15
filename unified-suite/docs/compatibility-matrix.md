@@ -18,15 +18,14 @@ Package validation proves that the generated files exist, are internally consist
 
 ## CAP Runtime Compatibility
 
-| Runtime | Status On This Machine | Notes |
+| Runtime | Support Status | Notes |
 |---|---|---|
-| Docker | Not installed | Optional; not required because WSL Podman is available. |
-| Windows Podman CLI | Installed | CLI is available, but `podman machine init` is blocked by a `quay.io` 403 image pull. |
-| Ubuntu WSL Podman | Available | Verified with Alpine, Python 3.11, and Node 20 containers. |
+| Docker | Supported when installed and daemon is active | Used by CI for `container/cap-smoke.Dockerfile`. |
+| Windows Podman CLI | Supported when machine is initialized and daemon is active | Use `tools/capability-probe.ps1` to confirm readiness. |
+| Ubuntu WSL Podman | Supported when WSL distribution and Podman daemon are active | Use the WSL invocation pattern below when this is the selected runtime. |
 
-Use this invocation pattern when CAP is needed:
+Use this invocation pattern when Ubuntu WSL Podman is selected:
 
 ```powershell
 wsl -d Ubuntu -- podman run --rm --network none --memory 512m --cpus 0.5 docker.io/library/python:3.11-slim python --version
 ```
-

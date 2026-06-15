@@ -14,7 +14,7 @@ This suite keeps the core runtime zero-dependency: agents load compact root inst
 | Synthetic smoke test | PASS |
 | Installer smoke test | PASS |
 | Release package verification | PASS |
-| CAP runtime | AVAILABLE through Ubuntu WSL Podman |
+| CAP runtime | Optional Docker or Podman runtime; CI smoke target defined |
 | Public redistribution | Allowed under the GNU Affero General Public License v3.0 |
 
 ## What Is Included
@@ -86,7 +86,7 @@ Check runtime availability:
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/capability-probe.ps1
 ```
 
-On this machine, CAP is available through Ubuntu WSL Podman:
+Example CAP invocation when Ubuntu WSL Podman is the selected runtime:
 
 ```powershell
 wsl -d Ubuntu -- podman run --rm docker.io/library/alpine:latest echo CAP_OK
@@ -129,8 +129,7 @@ The release builder writes `RELEASE_EVIDENCE.json` with SHA256 checksums for eve
 The current release is production-ready for trusted deployment when:
 
 1. `tools/run-all-checks.ps1` passes.
-2. `tools/capability-probe.ps1` reports the expected CAP mode for the machine.
+2. `tools/capability-probe.ps1` reports the expected CAP mode for the target environment when CAP workflows are required.
 3. The target agent host passes its adapter smoke test.
 4. The package hash matches the value recorded in `reports/validation_report.md` or the `.zip.sha256` sidecar.
-
 

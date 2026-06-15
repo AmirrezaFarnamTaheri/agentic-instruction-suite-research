@@ -29,7 +29,7 @@ This regenerates platform packages, validates structure, runs synthetic smoke te
 
 ## CAP Runtime
 
-CAP is optional. Use `tools/capability-probe.ps1` to discover Docker, Windows Podman, or Ubuntu WSL Podman. On this machine, Ubuntu WSL Podman is the verified runtime path.
+CAP is optional. Use `tools/capability-probe.ps1` to discover Docker, Windows Podman, or Ubuntu WSL Podman and select the runtime that is active in the target environment.
 
 Operational boundaries:
 
@@ -42,4 +42,3 @@ Operational boundaries:
 ## Incident Handling
 
 If an adapter loads the wrong rules, remove the generated profile files from the target repository and rerun the installer. If validation is stale, rerun `tools/run-all-checks.ps1` so final reports are regenerated from the current artifact.
-

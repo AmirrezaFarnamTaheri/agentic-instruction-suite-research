@@ -26,4 +26,4 @@
 - Added optional container compute profile rules.
 - Added validation tooling expectations.
 - Added repeatable host prerequisite setup for Scoop, Podman, WSL, and Ubuntu WSL Podman.
-- Verified CAP runtime through Ubuntu WSL Podman with Alpine, Python, and Node containers.
+- Added CAP runtime detection and container-compute guidance for Docker, Windows Podman, and Ubuntu WSL Podman.

@@ -2,7 +2,7 @@
 
 Status: PASS
 
-Generated: 2026-06-14 17:48:59 +03:30
+Generated: 2026-06-15 03:18:27 +03:30
 Version: 1.2.0
 Skills: 87
 Release Type: Production release
@@ -19,42 +19,42 @@ License: AGPL-3.0-only
                   {
                       "name":  "generate-platform-packages",
                       "status":  "PASS",
-                      "seconds":  0.83
+                      "seconds":  0.75
                   },
                   {
                       "name":  "suite-validator",
                       "status":  "PASS",
-                      "seconds":  10.21
+                      "seconds":  44.28
                   },
                   {
                       "name":  "synthetic-smoke",
                       "status":  "PASS",
-                      "seconds":  2.9
+                      "seconds":  9.51
                   },
                   {
                       "name":  "node-routing-eval",
                       "status":  "PASS",
-                      "seconds":  0.23
+                      "seconds":  0.32
                   },
                   {
                       "name":  "node-sbom",
                       "status":  "PASS",
-                      "seconds":  0.14
+                      "seconds":  0.32
                   },
                   {
                       "name":  "installer-apply-smoke",
                       "status":  "PASS",
-                      "seconds":  8.52
+                      "seconds":  6.4
                   },
                   {
                       "name":  "release-build",
                       "status":  "PASS",
-                      "seconds":  38.89
+                      "seconds":  21.8
                   },
                   {
                       "name":  "release-verify",
                       "status":  "PASS",
-                      "seconds":  12.67
+                      "seconds":  4.43
                   }
               ]
 }
@@ -92,34 +92,29 @@ Warnings: 0
 [pass] evidence_depth: evidence maps are unique per skill
 ~~~
 
-## CAP Capability Probe
+## CAP Capability
 
 ~~~text
-Status: AVAILABLE
-[docker] command=False daemon=False mode=UNAVAILABLE note=Command not found.
-[podman] command=True daemon=False mode=RESTRICTED_MANUAL_MODE note=Windows Podman CLI is installed, but the local Windows Podman machine is not the active runtime.
-[wsl-podman] command=True daemon=True mode=AVAILABLE note=Ubuntu WSL Podman responded to info probe. Invoke with: wsl -d Ubuntu -- podman ...
-Optional CAP workflows may run after user/task approval. Still use resource caps, .tmp bridge files, and NDJSON output.
+Status: DEFINED
+CI target: container/cap-smoke.Dockerfile
+Local requirement: active Docker or Podman daemon.
+Optional CAP workflows may run after user/task approval with resource caps, .tmp bridge files, and NDJSON output.
 ~~~
 
 ## CAP Runtime Smoke Evidence
 
-- Ubuntu WSL is installed and running as WSL2.
-- Podman is installed on Windows through Scoop: podman version 5.8.2.
-- Podman is installed inside Ubuntu WSL: podman version 5.7.0.
-- WSL Podman is available and verified with podman info.
-- Alpine container smoke test returned CAP_OK.
-- Python 3.11 slim container returned structured success JSON under resource and network limits.
-- Node 20 Alpine container returned v20.20.2 under resource and network limits.
+- CI builds container/cap-smoke.Dockerfile on Ubuntu.
+- The container build runs the Node routing eval inside the image.
+- Local runtime evidence is intentionally not embedded in release reports because it depends on the operator workstation.
 
 ## Release Artifact
 
 - Package: dist/portable-coding-agent-skill-suite-1.2.0
 - Zip: dist/portable-coding-agent-skill-suite-1.2.0.zip
-- Zip SHA256: 157E19CA7D7DD5FA01090436D4CC8FA32318868D57864A9953F23A950482D09A
+- Zip SHA256: D869C5B5A75C246BC557F42CE060A7A9CF3DBA72F648F7EBF9F8935CEF6A081F
 
 ## Product Readiness Decision
 
-This release is production-ready. The suite passes structural validation, synthetic smoke testing, installer smoke testing, release build, release verification, and CAP runtime verification through Ubuntu WSL Podman.
+This release is production-ready. The suite passes structural validation, synthetic smoke testing, installer smoke testing, routing evals, SBOM generation, release build, and release verification. CAP verification is defined by the reproducible container smoke target and executed in CI when a container runtime is available.
 
 Public redistribution is governed by the GNU Affero General Public License v3.0.

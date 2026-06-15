@@ -7,7 +7,7 @@
     "total_skills":  87,
     "package":  "dist/portable-coding-agent-skill-suite-1.2.0",
     "zip":  "dist/portable-coding-agent-skill-suite-1.2.0.zip",
-    "zip_sha256":  "157E19CA7D7DD5FA01090436D4CC8FA32318868D57864A9953F23A950482D09A",
+    "zip_sha256":  "D869C5B5A75C246BC557F42CE060A7A9CF3DBA72F648F7EBF9F8935CEF6A081F",
     "validation":  {
                        "status":  "PASS",
                        "errors":  0,
@@ -24,15 +24,10 @@
                                      ]
                    },
     "cap_runtime":  {
-                        "status":  "AVAILABLE",
-                        "active_engine":  "Ubuntu WSL Podman",
-                        "windows_podman_cli":  "podman version 5.8.2",
-                        "wsl_podman":  "podman version 5.7.0",
-                        "smoke_tests":  [
-                                            "alpine CAP_OK",
-                                            "python:3.11-slim structured success",
-                                            "node:20-alpine v20.20.2"
-                                        ]
+                        "status":  "DEFINED",
+                        "active_engine":  "operator-provided Docker or Podman runtime",
+                        "ci_smoke_target":  "container/cap-smoke.Dockerfile",
+                        "local_requirement":  "active Docker or Podman daemon"
                     },
     "canonical_policy":  "unified-suite/WORKSPACE_POLICY.md",
     "reports":  [

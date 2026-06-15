@@ -1,13 +1,13 @@
-# Report Remediation Matrix
+# Production Quality Matrix
 
-This matrix maps the production-readiness report gaps to implemented evidence, official-reference alignment, and remaining remote-only work.
+This matrix maps the production-readiness findings to implemented controls, official-reference alignment, and remote-hosting acceptance criteria.
 
 | Gap | Status | Evidence In Repository | External / Peer Reference | Remaining Work |
 |---|---|---|---|---|
 | G1 no version control | Closed locally | Git initialized, baseline commit `add1550`, tag `v1.2.0-preCI`. | GitHub branch protection and release-tag workflows are common OSS governance patterns. | Push to remote and enable branch protection. |
 | G2 no CI | Closed in source | `.github/workflows/ci.yml` runs Ubuntu/macOS/Windows gate, workspace audit, Node audit, eval, SBOM, and CAP container build. | GitHub Actions matrix workflow syntax. | Verify first hosted CI run after push. |
 | G3 PowerShell-only tooling | Partially closed | `tools/portable-suite.mjs` provides Node audit, eval, install, and SBOM commands; PowerShell remains release-authoritative. | npm `bin` package entry pattern; Caveman donor Node installer. | Port full package build/verify to Node if PowerShell-free release generation becomes mandatory. |
-| G4 self-attested reports | Closed in source | CI uploads reports, release evidence, SBOM, and sidecar hashes; release workflow uploads GitHub Release assets. | GitHub Actions artifact and release asset workflows. | Hosted CI/release run must produce first independent artifacts. |
+| G4 local-only release evidence | Closed in source | CI uploads reports, release evidence, SBOM, and sidecar hashes; release workflow uploads GitHub Release assets. | GitHub Actions artifact and release asset workflows. | Hosted CI/release run must produce first independent artifacts. |
 | G5 no eval tests | Closed | `unified-suite/evals/routing-golden.json` plus `npm run eval`, CI gate, and release gate. | Promptfoo/DeepEval pattern: golden prompt-to-expected-output assertions. | Optional promptfoo/DeepEval adapter if an LLM-scored eval budget is approved. |
 | G6 root `skills/` dump | Closed | Root `skills/` removed; workspace audit fails if it returns. | Clean source-boundary practice from mature OSS repos. | None. |
 | G7 vendored zip/checksum sprawl | Closed | `.gitignore` excludes generated archives; workspace and Node audits fail loose archive/checksum files outside `dist/`. | Release artifacts should be generated and attached, not committed. | None. |
