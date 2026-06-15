@@ -1,6 +1,6 @@
 {
   "name": "portable-coding-agent-skill-suite",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Cross-platform CLI for auditing, evaluating, and installing the Portable Coding-Agent Skill Suite.",
   "license": "AGPL-3.0-only",
   "type": "module",

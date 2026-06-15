@@ -2,8 +2,8 @@
 
 Status: PASS
 
-Generated: 2026-06-15 21:41:25 +03:30
-Version: 1.2.0
+Generated: 2026-06-16 01:15:18 +03:30
+Version: 1.3.0
 Skills: 87
 Release Type: Production release
 License: AGPL-3.0-only
@@ -14,47 +14,47 @@ License: AGPL-3.0-only
 {
     "status":  "PASS",
     "suite":  "C:\\Users\\ACER\\Downloads\\agentic-instruction-suite-research\\unified-suite",
-    "version":  "1.2.0",
+    "version":  "1.3.0",
     "steps":  [
                   {
                       "name":  "generate-platform-packages",
                       "status":  "PASS",
-                      "seconds":  0.41
+                      "seconds":  0.54
                   },
                   {
                       "name":  "suite-validator",
                       "status":  "PASS",
-                      "seconds":  2.38
+                      "seconds":  3.04
                   },
                   {
                       "name":  "synthetic-smoke",
                       "status":  "PASS",
-                      "seconds":  1.3
+                      "seconds":  1.84
                   },
                   {
                       "name":  "node-routing-eval",
                       "status":  "PASS",
-                      "seconds":  0.09
+                      "seconds":  0.15
                   },
                   {
                       "name":  "node-sbom",
                       "status":  "PASS",
-                      "seconds":  0.1
+                      "seconds":  0.13
                   },
                   {
                       "name":  "installer-apply-smoke",
                       "status":  "PASS",
-                      "seconds":  2.76
+                      "seconds":  4.08
                   },
                   {
                       "name":  "release-build",
                       "status":  "PASS",
-                      "seconds":  11.42
+                      "seconds":  26.7
                   },
                   {
                       "name":  "release-verify",
                       "status":  "PASS",
-                      "seconds":  3.51
+                      "seconds":  5.15
                   }
               ]
 }
@@ -86,7 +86,7 @@ Warnings: 0
 [pass] markdown_fences: markdown and mdc fenced-code markers are balanced
 [pass] markdown_links: local markdown links resolve inside the suite
 [pass] json_parse: PowerShell can parse checked JSON files
-[pass] version_consistency: current version 1.2.0 is reflected in release tooling and docs
+[pass] version_consistency: current version 1.3.0 is reflected in release tooling and docs
 [pass] routing_eval_contract: routing golden eval contract is present and targets manifest skills
 [pass] routing_anchors: every skill has a unique routing anchor in trigger_keywords
 [pass] evidence_depth: evidence maps are unique per skill
@@ -109,9 +109,9 @@ Optional CAP workflows may run after user/task approval with resource caps, .tmp
 
 ## Release Artifact
 
-- Package: dist/portable-coding-agent-skill-suite-1.2.0
-- Zip: dist/portable-coding-agent-skill-suite-1.2.0.zip
-- Zip SHA256: F92B76FE26833F535E4E0F5CF94CD69DD1A41636EB059CA6F10EAC0B0DE30F83
+- Package: dist/portable-coding-agent-skill-suite-1.3.0
+- Zip: dist/portable-coding-agent-skill-suite-1.3.0.zip
+- Zip SHA256: E02C12E46E785119F3AFD7BB79891B0DC89A7A0609BDB908266F2454C5367DDE
 
 ## Product Readiness Decision
 

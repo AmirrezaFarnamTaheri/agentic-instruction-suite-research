@@ -2,7 +2,7 @@
 
 ## Executive Summary
 
-The project is complete as portable-coding-agent-skill-suite version 1.2.0: a production-ready distribution for portable coding-agent instruction routing, platform packaging, validation, release packaging, and optional container-backed verification.
+The project is complete as portable-coding-agent-skill-suite version 1.3.0: a production-ready distribution for portable coding-agent instruction routing, platform packaging, validation, release packaging, and optional container-backed verification.
 
 The suite is distributed under the GNU Affero General Public License v3.0 and is ready for trusted production deployment.
 
@@ -66,9 +66,9 @@ Closed issues from earlier audits:
 
 Current release:
 
-- Package: dist/portable-coding-agent-skill-suite-1.2.0
-- Zip: dist/portable-coding-agent-skill-suite-1.2.0.zip
-- Zip SHA256: F92B76FE26833F535E4E0F5CF94CD69DD1A41636EB059CA6F10EAC0B0DE30F83
+- Package: dist/portable-coding-agent-skill-suite-1.3.0
+- Zip: dist/portable-coding-agent-skill-suite-1.3.0.zip
+- Zip SHA256: E02C12E46E785119F3AFD7BB79891B0DC89A7A0609BDB908266F2454C5367DDE
 
 ## Production Status
 
